@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore Emmanuel Lutheran Church Mission Endowment disbursements from 2005 through 2026.">
+  <title>Mission Endowment | Emmanuel Lutheran Church</title>
+  <link rel="stylesheet" href="vendor/leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="data/disbursements.js"></script>
+  <script defer src="vendor/leaflet.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to dashboard</a>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Mission Endowment home">
+      <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 3v38M8 15h28"/><circle cx="22" cy="22" r="20"/></svg>
+      <span><strong>Emmanuel Lutheran Church</strong><small>Mission Endowment</small></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#overview">Overview</a>
+      <a href="#explore">Explore</a>
+      <a href="#organizations">Organizations</a>
+      <a href="#methodology">About the data</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Mission Endowment <span>•</span> <span id="hero-years">2005–2026</span></p>
+        <h1 id="hero-title">Faith in action.<br><em>Impact across the world.</em></h1>
+        <p class="hero-intro">Established in 2003, Emmanuel’s Mission Endowment supports local, regional, and global charities nominated by church members. Explore more than two decades of giving.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#overview">Explore the impact</a>
+          <a class="text-link" href="https://docs.google.com/forms/d/e/1FAIpQLSflpCaw2kgrXMtYrkETWWwoABaohKHg6H0P25h-M1qtoQk6OA/viewform?usp=header" target="_blank" rel="noopener">Nominate an organization <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="hero-card" aria-label="Total itemized disbursements">
+        <p>Generosity, set in motion</p>
+        <strong id="hero-total">$509,827</strong>
+        <span>total itemized disbursements</span>
+        <div class="hero-spark" id="hero-spark" aria-hidden="true"></div>
+        <div class="hero-card-footer"><span id="hero-record-count">342 disbursements</span><span>One shared mission</span></div>
+      </div>
+    </section>
+
+    <section class="filter-section" aria-labelledby="filter-title">
+      <div class="section-heading filter-heading">
+        <div><p class="eyebrow">Make it your exploration</p><h2 id="filter-title">Filter the story</h2></div>
+        <button class="button button-quiet" id="reset-filters" type="button">Reset filters</button>
+      </div>
+      <div class="filters">
+        <label>From year<select id="year-from"></select></label>
+        <label>To year<select id="year-to"></select></label>
+        <label>Country<select id="country-filter"><option value="">All countries</option></select></label>
+        <label class="search-label">Search records<span class="search-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg><input id="search-filter" type="search" placeholder="Organization, place, or purpose"></span></label>
+        <fieldset class="region-filter"><legend>Region</legend><div id="region-buttons" class="region-buttons"></div></fieldset>
+      </div>
+      <div class="filter-status"><p id="filter-summary" aria-live="polite"></p><div class="segmented" aria-label="Chart measurement"><button type="button" data-metric="amount" aria-pressed="true">Dollars</button><button type="button" data-metric="count" aria-pressed="false">Disbursements</button></div></div>
+    </section>
+
+    <section class="content-section" id="overview" aria-labelledby="overview-title">
+      <div class="section-heading"><div><p class="eyebrow">The big picture</p><h2 id="overview-title">A legacy of generosity</h2></div><p id="overview-context">All itemized records</p></div>
+      <div class="metrics">
+        <article><span class="metric-icon" aria-hidden="true">$</span><p>Total distributed</p><strong id="metric-total">—</strong><small id="metric-total-note">Across selected records</small></article>
+        <article><span class="metric-icon metric-icon-people" aria-hidden="true">✦</span><p>Organizations</p><strong id="metric-organizations">—</strong><small>Distinct trimmed names</small></article>
+        <article><span class="metric-icon" aria-hidden="true">↗</span><p>Disbursements</p><strong id="metric-grants">—</strong><small id="metric-average">—</small></article>
+        <article><span class="metric-icon" aria-hidden="true">◎</span><p>Countries represented</p><strong id="metric-countries">—</strong><small>Based on recipient location</small></article>
+      </div>
+    </section>
+
+    <section class="content-section chart-section" id="explore" aria-labelledby="explore-title">
+      <div class="section-heading"><div><p class="eyebrow">Giving over time</p><h2 id="explore-title">Every year tells a story</h2></div><div class="segmented" aria-label="Time chart view"><button type="button" data-time-view="annual" aria-pressed="true">Annual</button><button type="button" data-time-view="cumulative" aria-pressed="false">Cumulative</button></div></div>
+      <article class="card chart-card">
+        <div class="chart-title-row"><h3 id="time-chart-title">Annual distributions</h3><p id="time-chart-subtitle"></p></div>
+        <div class="chart-scroll"><svg id="time-chart" class="time-chart" role="group" aria-labelledby="time-chart-title time-chart-description"></svg></div>
+        <p class="sr-only" id="time-chart-description"></p>
+        <div class="legend" id="time-legend"></div>
+      </article>
+
+      <div class="two-column">
+        <article class="card" aria-labelledby="regions-title">
+          <div class="chart-title-row"><div><p class="eyebrow">Near and far</p><h3 id="regions-title">Across regions</h3></div></div>
+          <div id="region-chart" class="region-chart"></div>
+          <p class="card-note"><span class="inferred-dot"></span> Inferred values are included. <span id="unassigned-note"></span></p>
+        </article>
+        <article class="card" aria-labelledby="top-organizations-title">
+          <div class="chart-title-row"><div><p class="eyebrow">Lasting partnerships</p><h3 id="top-organizations-title">Top organizations</h3></div><span>Top 10</span></div>
+          <div id="top-organizations-chart" class="horizontal-chart"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="map-section" aria-labelledby="map-title">
+      <div class="section-heading light"><div><p class="eyebrow">Recipient locations</p><h2 id="map-title">From the Palouse to the world</h2><p>Each circle represents one or more disbursements at a recorded location. Larger circles represent more selected dollars or disbursements.</p></div><span class="map-count" id="map-count"></span></div>
+      <div class="map-wrap"><div id="map" aria-label="Interactive map of recipient locations"></div><div id="map-fallback" hidden><p>The interactive map could not load. All recipient locations remain available in the table below.</p></div></div>
+      <details class="map-data"><summary>View mapped data as a table</summary><div class="table-scroll"><table><thead><tr><th>Organization</th><th>Location</th><th>Disbursements</th><th>Total</th></tr></thead><tbody id="map-table-body"></tbody></table></div></details>
+      <p class="map-note">Locations identify the recipient address recorded in the spreadsheet, not necessarily the location where services were delivered. <span id="unmapped-note"></span></p>
+    </section>
+
+    <section class="content-section" id="organizations" aria-labelledby="organizations-title">
+      <div class="section-heading"><div><p class="eyebrow">The partners</p><h2 id="organizations-title">Organizations behind the impact</h2></div><p>Select an organization for its disbursement history.</p></div>
+      <div class="card table-card">
+        <div class="table-scroll"><table><thead><tr><th scope="col"><button data-org-sort="organization">Organization <span aria-hidden="true">↕</span></button></th><th scope="col">Region</th><th scope="col"><button data-org-sort="years">Years <span aria-hidden="true">↕</span></button></th><th scope="col"><button data-org-sort="count">Disbursements <span aria-hidden="true">↕</span></button></th><th scope="col"><button data-org-sort="amount">Total <span aria-hidden="true">↕</span></button></th></tr></thead><tbody id="organization-table-body"></tbody></table></div>
+        <button class="button button-quiet table-more" id="toggle-organizations" type="button">Show all organizations</button>
+      </div>
+    </section>
+
+    <section class="content-section records-section" aria-labelledby="records-title">
+      <div class="section-heading"><div><p class="eyebrow">Down to the details</p><h2 id="records-title">Individual disbursements</h2></div><button class="button button-outline" id="download-csv" type="button">Download filtered CSV <span aria-hidden="true">↓</span></button></div>
+      <div class="card table-card">
+        <div class="table-scroll"><table><thead><tr><th scope="col"><button data-record-sort="year">Year <span aria-hidden="true">↕</span></button></th><th scope="col">Organization</th><th scope="col">Purpose</th><th scope="col">Location</th><th scope="col">Region</th><th scope="col"><button data-record-sort="amount">Amount <span aria-hidden="true">↕</span></button></th></tr></thead><tbody id="record-table-body"></tbody></table></div>
+        <div class="pagination"><p id="record-range"></p><div><button class="button button-quiet" id="records-previous" type="button">Previous</button><button class="button button-quiet" id="records-next" type="button">Next</button></div></div>
+      </div>
+    </section>
+
+    <section class="methodology" id="methodology" aria-labelledby="methodology-title">
+      <div><p class="eyebrow">Transparency matters</p><h2 id="methodology-title">About this data</h2><p>This dashboard uses all 342 itemized records in the source workbook. Every total updates from those records—never from the separate annual-summary totals.</p></div>
+      <div class="methodology-grid">
+        <details open><summary>Source and coverage</summary><p>Source: <em>ME Distributions Graphs 2005 - 2026.xlsx</em>. Itemized records cover 2005–2026. The Summary tab heading says “2006 through 2026,” while its records begin in 2005. The church website says the first disbursement was in 2007; that narrative discrepancy remains unresolved.</p></details>
+        <details><summary>Totals reconciliation</summary><p>Itemized records total <strong>$509,826.55</strong>. The annual-summary tab totals <strong>$509,034.55</strong>, a difference of <strong>$792</strong>: $339 in 2025 and $453 in 2026. The source of this difference is uncertain and has not been adjusted.</p></details>
+        <details><summary>Regions and organization names</summary><p>Only leading, trailing, repeated, and non-breaking whitespace is normalized. Uncertain aliases are not merged. <span id="method-inferred"></span> Remaining missing regions are shown as Unassigned. Inferred regions are flagged in individual records and CSV exports.</p></details>
+        <details><summary>Locations and limitations</summary><p>Coordinates are used exactly as supplied and are not independently verified. Twelve records have no coordinates and cannot appear on the map. Recipient locations should not be interpreted as the full geographic reach of an organization’s work.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="brand footer-brand"><svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 3v38M8 15h28"/><circle cx="22" cy="22" r="20"/></svg><span><strong>Emmanuel Lutheran Church</strong><small>Service to neighbor, near and far.</small></span></div><p>Data through 2026 · Interactive preview</p></footer>
+
+  <dialog id="organization-dialog" aria-labelledby="dialog-title"><button class="dialog-close" id="dialog-close" type="button" aria-label="Close organization details">×</button><p class="eyebrow">Organization history</p><h2 id="dialog-title"></h2><div id="dialog-summary" class="dialog-summary"></div><div class="table-scroll"><table><thead><tr><th>Year</th><th>Purpose</th><th>Location</th><th>Amount</th></tr></thead><tbody id="dialog-table-body"></tbody></table></div></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <noscript><p class="noscript">JavaScript is required to explore this dashboard. The source data is also available in <a href="data/disbursements.json">JSON format</a>.</p></noscript>
+</body>
+</html>
