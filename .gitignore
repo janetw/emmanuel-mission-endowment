@@ -5,3 +5,6 @@ vendor/python/
 vendor/browsers/
 validation/
 mission-endowment-preview.zip
+tools/
+gh-release.json
+gh-auth.log
