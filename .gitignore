@@ -1,4 +1,6 @@
 .DS_Store
+~$*.docx
+~$*.xlsx
 __pycache__/
 *.pyc
 vendor/python/

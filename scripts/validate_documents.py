@@ -24,17 +24,43 @@ required = [
     "Twelve records",
     "2005/2007",
     "10. Deferred decisions and uncertainty",
-    "A public shareable URL cannot be known before"
+    "11. GitHub access: add, revoke, and current status",
+    "the local GitHub CLI OAuth token was revoked",
+    "gh auth login --hostname github.com --git-protocol https --web",
+    "Settings → Applications → Authorized OAuth Apps → GitHub CLI → Revoke"
 ]
 assert all(item in word_text for item in required)
 assert all(item in pdf_text for item in required)
-assert len(pdf.pages) == 5
+assert len(pdf.pages) >= 5
 assert all(len(text.strip()) > 500 for text in pdf_pages)
-assert len(word.tables) == 6
+assert len(word.tables) == 8
 assert len(word.paragraphs) > 50
+
+handoff = {}
+handoff_requirements = {
+    "Mission_Endowment_Restart_Guide.docx": ["1. Project links and current state", "4. Useful local commands", "6. GitHub access workflow", "7. Issues awaiting resolution", "9. Document map"],
+    "Mission_Endowment_Data_Review_Log.docx": ["2.1. Annual-summary discrepancy", "Appendix A. Records still Unassigned", "Appendix B. Inferred regions requiring review", "Appendix C. Records without coordinates"],
+    "Mission_Endowment_Collaborator_Feedback_Log.docx": ["2. Suggested review sequence", "3. Discussion prompts", "4. Feedback register", "5. Design decisions"]
+}
+for filename, phrases in handoff_requirements.items():
+    path = ROOT / filename
+    document = Document(path)
+    text = "\n".join(item.text for item in document.paragraphs)
+    text += "\n" + "\n".join(cell.text for table in document.tables for row in table.rows for cell in row.cells)
+    assert all(phrase in text for phrase in phrases)
+    handoff[filename] = {"status": "passed", "bytes": path.stat().st_size, "paragraphs": len(document.paragraphs), "tables": len(document.tables)}
+
+data_document = Document(ROOT / "Mission_Endowment_Data_Review_Log.docx")
+assert len(data_document.tables[4].rows) == 42
+assert len(data_document.tables[5].rows) == 51
+assert len(data_document.tables[6].rows) == 13
+feedback_document = Document(ROOT / "Mission_Endowment_Collaborator_Feedback_Log.docx")
+assert len(feedback_document.tables[2].rows) == 13
+
 result = {
     "word": {"status": "passed", "bytes": base.with_suffix(".docx").stat().st_size, "paragraphs": len(word.paragraphs), "tables": len(word.tables)},
     "pdf": {"status": "passed", "bytes": base.with_suffix(".pdf").stat().st_size, "pages": len(pdf.pages), "charactersPerPage": [len(text) for text in pdf_pages]},
+    "handoffDocuments": handoff,
     "contentChecks": len(required),
     "visualInspection": "Not performed: the available file viewer does not provide image or PDF input."
 }

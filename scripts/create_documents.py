@@ -114,7 +114,7 @@ sections = [
             "Verify yearly totals, organization aggregation, all filters, region inference, map grouping, pagination, dialogs, and CSV export.",
             "Test mobile layouts, keyboard operation, readable contrast, accessible names, and no-data states.",
             "Check JavaScript and Python syntax, document rendering, local file availability, and map-failure fallback.",
-            "Deploy only after the preview-hosting service and account are confirmed. No hosting provider is assumed in this plan."
+            "Re-run validation after substantive changes and publish through the confirmed GitHub Pages workflow."
         ])
     ]),
     ("10. Deferred decisions and uncertainty", [
@@ -124,8 +124,24 @@ sections = [
             ["Organization aliases", "Only merge name variants after review; no uncertain aliases are combined in this release."],
             ["Unassigned regions", "Review the remaining 41 records before assigning classifications."],
             ["Coordinates", "Verify recorded locations before adding or correcting coordinates."],
-            ["Preview hosting", "Select a provider and confirm account/deployment access. A public shareable URL cannot be known before deployment."],
+            ["Preview hosting", "Resolved: the public preview is hosted with GitHub Pages at https://janetw.github.io/emmanuel-mission-endowment/ from the main branch of janetw/emmanuel-mission-endowment."],
             ["Squarespace integration", "Deferred. Any later embedding or integration will be handled separately with the website developer."]
+        ])
+    ]),
+    ("11. GitHub access: add, revoke, and current status", [
+        ("callout", "Current status — December 26, 2026: the local GitHub CLI OAuth token was revoked and the CLI was logged out after deployment. No active local CLI credential is intentionally retained for this project. The GitHub CLI OAuth application may still appear in GitHub’s Authorized OAuth Apps list until its authorization is manually revoked. The public dashboard remains available regardless of authorization status."),
+        ("paragraph", "Recommendation while work continues: leave access revoked between work sessions. Viewing the public dashboard, sharing it with collaborators, and editing local project files require no GitHub authorization. Reauthorize only when remote repository or Pages changes are needed, use access solely for this project, and revoke it again when that deployment work is complete."),
+        ("table", ["Task", "Procedure"], [
+            ["Add access", "With GitHub CLI installed, run: gh auth login --hostname github.com --git-protocol https --web. Copy the one-time code, open the official https://github.com/login/device page, verify the requested permissions, and authorize. Do not proceed if the URL or permissions are unexpected."],
+            ["Revoke the local token", "Run: gh auth logout --hostname github.com --user YOUR-USERNAME. Replace YOUR-USERNAME with the GitHub account name. Confirm the CLI reports that the token was revoked and the account logged out."],
+            ["Remove the OAuth authorization", "In GitHub, open Settings → Applications → Authorized OAuth Apps → GitHub CLI → Revoke. This can sign out other GitHub CLI sessions using the same account; use the local logout alone if those sessions must remain active."],
+            ["Verify status", "Run gh auth status to check for an active local login. In GitHub, review Settings → Applications → Authorized OAuth Apps. Viewing https://janetw.github.io/emmanuel-mission-endowment/ does not indicate whether authorization remains active."]
+        ]),
+        ("bullets", [
+            "GitHub CLI’s default OAuth login requested gist, read:org, and repo scopes. The repo scope is broad and is not technically limited to this repository.",
+            "Project-only use was an operational restriction on actions, not a restriction encoded in the OAuth token.",
+            "For future deployments requiring technically repository-limited access, consider a fine-grained personal access token restricted to janetw/emmanuel-mission-endowment with only the permissions required for that task.",
+            "Never commit tokens, credential files, or local GitHub CLI configuration. The project’s .gitignore excludes the local tools directory and authentication log."
         ])
     ])
 ]
