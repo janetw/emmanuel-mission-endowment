@@ -10,7 +10,7 @@ from docx.shared import Inches, Pt, RGBColor
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = json.loads((ROOT / "data" / "disbursements.json").read_text(encoding="utf-8"))
-DATE = "December 26, 2026"
+DATE = "December 27, 2026"
 GREEN = "173B3A"
 TEAL = "28746D"
 MUTED = "596A65"
@@ -165,27 +165,21 @@ def save(document, filename):
 
 def build_restart_guide():
     document = new_document("Mission Endowment Restart Guide", "A concise outline for resuming the interactive dashboard project")
-    callout(document, "Start here: the public dashboard is live. Local plan-document improvements are not yet committed or pushed. No GitHub reauthorization is needed to read, share, or edit locally.")
+    callout(document, "Start here: the public dashboard and project documents are live and synchronized with GitHub. No GitHub reauthorization is needed to read, share, or edit locally.")
     heading(document, "1. Project links and current state")
     table(document, ["Item", "Current state"], [
         ["Public dashboard", "https://janetw.github.io/emmanuel-mission-endowment/"],
         ["Public repository", "https://github.com/janetw/emmanuel-mission-endowment"],
-        ["Latest published commit", "1ffc2c5 — Ignore local development tools"],
+        ["Latest published commit", "Run git log -1 --oneline. Local main and origin/main were synchronized during this handoff update."],
         ["Hosting", "GitHub Pages, main branch, repository root"],
         ["Local project folder", str(ROOT)],
-        ["GitHub access", "Local GitHub CLI token revoked and logged out after deployment. The OAuth application may remain listed until manually revoked."],
-        ["Source workbook", "ME Distributions Graphs 2005 - 2026.xlsx — preserved unchanged"],
-        ["Data coverage", "342 itemized disbursements, 2005–2026, totaling $509,826.55"]
+        ["GitHub access", "Reauthorize only for remote changes, then revoke local access after the final push. The OAuth application may remain listed until manually revoked."],
+        ["Source workbook", "ME Distributions Graphs 2005 - 2026_updated.xlsx; the original workbook remains preserved"],
+        ["Data coverage", "341 itemized disbursements, 2005–2026, totaling $508,446"]
     ])
     heading(document, "2. Unpublished local work")
-    paragraph(document, "The following files were modified after the latest published commit. Review them before committing; do not assume the working tree is clean.")
-    bullets(document, [
-        "Mission_Endowment_Interactive_Dashboard_Plan.docx",
-        "Mission_Endowment_Interactive_Dashboard_Plan.pdf",
-        "scripts/create_documents.py",
-        "scripts/validate_documents.py"
-    ])
-    paragraph(document, "This restart guide, the data review log, the collaborator feedback log, and scripts/create_handoff_documents.py are new local additions. They are not expected to exist in the published repository until explicitly added and pushed.")
+    paragraph(document, "There was no unpublished local work when this handoff refresh began. Always run git status before editing or closing a work session; do not assume the working tree is clean.")
+    paragraph(document, "The dashboard, updated source workbook, planning document, restart guide, data review log, collaborator feedback log, and their generator scripts are tracked in the public repository.")
     heading(document, "3. Fastest way to resume")
     numbered(document, [
         "Open the project folder in your terminal and editor.",
@@ -224,19 +218,19 @@ def build_restart_guide():
     ])
     heading(document, "7. Issues awaiting resolution")
     table(document, ["Issue", "Current treatment", "Next decision"], [
-        ["Annual-summary difference", "Itemized records drive the dashboard; $792 difference disclosed.", "Church explains or corrects $339 in 2025 and $453 in 2026."],
+        ["Annual-summary difference", "Resolved: itemized and annual totals both equal $508,446 and match in every year.", "Retain reconciliation checks for future workbook updates."],
         ["First-disbursement narrative", "2005/2007 discrepancy disclosed.", "Church confirms the public wording."],
-        ["Summary heading", "Heading says 2006–2026; records begin in 2005.", "Correct the source heading when authorized."],
-        ["Regions", "50 unambiguous inferences flagged; 41 remain Unassigned.", "Review inferred values and classify remaining records."],
-        ["Organization names", "Whitespace normalized; uncertain aliases not merged.", "Approve or reject alias merges and establish a canonical list."],
-        ["Coordinates", "12 unmapped; supplied coordinates unverified.", "Verify locations and supply corrections where appropriate."],
+        ["Summary heading", "Resolved: the updated heading says 2005–2026, matching the records.", "No further action unless coverage changes."],
+        ["Regions", "Resolved: all 341 records have source classifications; none require inference or remain Unassigned.", "Review classifications in future workbook updates."],
+        ["Organization names", "97 distinct trimmed names; whitespace normalized; uncertain aliases not merged.", "Approve or reject alias merges and establish a canonical list."],
+        ["Coordinates", "One record is unmapped; supplied coordinates remain unverified.", "Verify locations and supply corrections where appropriate."],
         ["2026 completeness", "All supplied 2026 records included.", "Confirm whether the year is final."],
         ["Collaborator review", "Feedback document prepared.", "Collect, prioritize, and record design decisions."],
         ["Squarespace integration", "Deferred; standalone preview remains live.", "Decide whether and how to integrate later."]
     ])
     heading(document, "8. Validation status and remaining checks")
     bullets(document, [
-        "Passed: workbook reconciliation, 342-record rendering, filters, linked charts, organization histories, pagination, CSV export, map fallback, desktop/mobile layout, and JavaScript error checks.",
+        "Passed: workbook reconciliation, 341-record rendering, filters, linked charts, organization histories, pagination, CSV export, map fallback, desktop/mobile layout, and JavaScript error checks.",
         "Passed: automated desktop and mobile WCAG scans with zero reported violations in the tested Chromium states.",
         "Passed: PDF/Word plan content and structural checks. Automated checks do not constitute human visual inspection.",
         "Still recommended: manual screen-reader testing, Safari and Firefox testing, and human visual review of dashboard and documents.",
@@ -265,37 +259,39 @@ def issue(document, number, title, facts, current, decision, owner="Unassigned",
 
 def build_data_review_log():
     document = new_document("Mission Endowment Data Review Log", "Confirmed findings, uncertain items, decisions, and affected workbook records")
-    callout(document, "No source-data discrepancy has been silently corrected. Record decisions below before changing the workbook, import rules, or dashboard methodology.")
+    callout(document, "The project owner supplied an updated workbook. The dashboard was rebuilt from that file without silently altering source values. Record future decisions below before changing the workbook, import rules, or dashboard methodology.")
     heading(document, "1. Review controls")
     table(document, ["Field", "Project value"], [
         ["Review date", DATE],
         ["Source workbook", DATA["metadata"]["source"]],
         ["Authoritative dashboard source", "Summary tab itemized rows"],
-        ["Itemized records / total", "342 / $509,826.55"],
-        ["Annual-summary total", "$509,034.55"],
+        ["Itemized records / total", "341 / $508,446"],
+        ["Annual-summary total", "$508,446"],
         ["Organization-name handling", "Whitespace normalization only; no uncertain aliases merged"],
         ["Coordinate handling", "Used as supplied; not independently verified"],
         ["Data owner", "Unassigned — church review required"]
     ])
     heading(document, "2. Issues and decisions")
-    issue(document, "2.1", "Annual-summary discrepancy", "Itemized rows exceed the annual summary by $792: $339 in 2025 and $453 in 2026. The cause is uncertain.", "All headline and filtered totals use itemized rows; the difference is disclosed.", "Reconcile source records and decide whether itemized rows, annual totals, or both require correction.")
-    table(document, ["Year", "Itemized", "Annual summary", "Difference", "Decision / date"], [[row["year"], f'${row["itemized"]:,.2f}', f'${row["annualSummary"]:,.2f}', f'${row["difference"]:,.2f}', "Open"] for row in DATA["metadata"]["discrepancies"]])
+    issue(document, "2.1", "Annual-summary reconciliation", "The updated workbook contains 341 itemized records totaling $508,446. Itemized and annual totals match in every year.", "All headline and filtered totals use itemized rows, and the methodology documents the exact reconciliation.", "Retain the import assertions and repeat reconciliation after every workbook update.", "Updated source workbook", "Resolved")
+    table(document, ["Year", "Itemized", "Annual summary", "Difference", "Decision / date"], [["2005–2026", "$508,446.00", "$508,446.00", "$0.00", f"Resolved {DATE}"]])
     issue(document, "2.2", "First-disbursement narrative", "The church website says the first disbursement was in 2007. The workbook contains distributions beginning in 2005.", "The methodology section flags the conflict; coverage is shown as 2005–2026.", "Confirm the historical account and update the website or source interpretation.")
-    issue(document, "2.3", "Summary-tab heading", "Summary cell A1 says “Mission Endowment fund dispersal - 2006 through 2026,” while itemized records include 2005.", "Dashboard coverage is derived from record years, not the heading.", "Confirm and correct the heading when workbook edits are authorized.")
-    issue(document, "2.4", "Regional classifications", "91 rows originally lacked Local/Regional/Global labels. 50 were inferred only when all other classified rows for the same trimmed organization agreed; 41 remain Unassigned.", "Inferences are flagged in records and exports; unresolved rows remain Unassigned.", "Review all inferred values and assign or intentionally retain each remaining Unassigned value. See Appendices A and B.")
-    issue(document, "2.5", "Organization names and aliases", "There are 100 distinct trimmed organization names in itemized rows and 87 entries in the Orgs reference tab. The Orgs tab contains whitespace inconsistencies and selection guidance.", "The dashboard reports distinct trimmed names and does not merge uncertain aliases.", "Establish a reviewed canonical organization list. Explicitly approve or reject each proposed merge; do not infer identity from similar spelling alone.")
-    issue(document, "2.6", "Missing and unverified coordinates", "12 itemized rows have no coordinate pair. All other coordinates are used as supplied and have not been independently verified.", "Unmapped rows are counted and disclosed; the map is labeled recipient location, not service reach.", "Verify recorded locations and decide whether to supply missing coordinates. See Appendix C.")
+    issue(document, "2.3", "Summary-tab heading", "The updated Summary cell A1 says “Mission Endowment fund dispersal - 2005 through 2026,” matching the itemized records.", "Dashboard coverage is derived from record years and agrees with the heading.", "No further action unless the coverage period changes.", "Updated source workbook", "Resolved")
+    issue(document, "2.4", "Regional classifications", "All 341 records have Local, Regional, or Global classifications in the updated workbook. No records require inference or remain Unassigned.", "Source classifications are displayed directly; the dashboard retains inference logic for possible future missing values.", "Review classifications after future workbook updates. Appendices A and B are intentionally empty for this release.", "Updated source workbook", "Resolved")
+    issue(document, "2.5", "Organization names and aliases", "There are 97 distinct normalized organization names in itemized rows and 96 entries in the Orgs reference tab. The Orgs tab contains whitespace inconsistencies and selection guidance.", "The dashboard reports distinct trimmed names and does not merge uncertain aliases.", "Establish a reviewed canonical organization list. Explicitly approve or reject each proposed merge; do not infer identity from similar spelling alone.")
+    issue(document, "2.6", "Missing and unverified coordinates", "One itemized row has no coordinate pair. All other coordinates are used as supplied and have not been independently verified.", "The unmapped row is counted and disclosed; the map is labeled recipient location, not service reach.", "Verify recorded locations and decide whether to supply the missing coordinates. See Appendix C.")
     issue(document, "2.7", "Completeness of 2026 and future updates", "The supplied workbook includes 2026 records. Whether that year is final has not been confirmed.", "All supplied records through 2026 are included.", "Confirm finality, identify the data owner, and define the annual update/review process.")
     heading(document, "3. Decision register")
-    table(document, ["Decision ID", "Decision", "Approved by", "Date", "Implementation / verification"], [[f"D-{index:02d}", "", "", "", ""] for index in range(1, 9)], font_size=8)
+    decisions = [["D-01", "Use ME Distributions Graphs 2005 - 2026_updated.xlsx as the dashboard source.", "Project owner supplied file", DATE, "Commit ba3aeda; workbook reconciliation and browser tests passed."]]
+    decisions.extend([[f"D-{index:02d}", "", "", "", ""] for index in range(2, 9)])
+    table(document, ["Decision ID", "Decision", "Approved by", "Date", "Implementation / verification"], decisions, font_size=8)
     document.add_page_break()
     heading(document, "Appendix A. Records still Unassigned")
-    paragraph(document, "These records had no unambiguous same-organization classification. Source rows refer to the Summary worksheet.")
+    paragraph(document, "No records remain Unassigned in the updated workbook. Future records without an unambiguous classification will appear here.")
     unassigned = [record for record in DATA["disbursements"] if record["area"] == "U"]
     table(document, ["Source row", "Year", "Organization", "Amount", "Review decision"], [[record["sourceRow"], record["year"], record["organization"], f'${record["amount"]:,.2f}', ""] for record in unassigned], font_size=7.5)
     document.add_page_break()
     heading(document, "Appendix B. Inferred regions requiring review")
-    paragraph(document, "Each inference is deterministic under the documented same-organization rule, but it remains unconfirmed by a human reviewer.")
+    paragraph(document, "No regions were inferred for the updated workbook. Future deterministic inferences will appear here for human review.")
     inferred = [record for record in DATA["disbursements"] if record["areaInferred"]]
     table(document, ["Source row", "Year", "Organization", "Inferred", "Confirmed?"], [[record["sourceRow"], record["year"], record["organization"], DATA["metadata"]["areaDefinitions"][record["area"]], ""] for record in inferred], font_size=7.5)
     document.add_page_break()
@@ -330,7 +326,7 @@ def build_feedback_log():
     heading(document, "3. Discussion prompts")
     bullets(document, [
         "Story: Does the page emphasize the most meaningful aspects of the ministry?",
-        "Clarity: Are Local, Regional, Global, Unassigned, and inferred classifications understandable?",
+        "Clarity: Are the Local, Regional, and Global classifications understandable? Is the recipient-location explanation clear?",
         "Visualizations: Are annual, cumulative, regional, organization, and map views useful without duplication?",
         "Terminology: Should “disbursements,” “distributions,” “recipient locations,” or other labels change?",
         "Detail: Is any essential information missing or any view unnecessary?",

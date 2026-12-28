@@ -45,8 +45,8 @@ assert len(word.paragraphs) > 50
 
 handoff = {}
 handoff_requirements = {
-    "Mission_Endowment_Restart_Guide.docx": ["1. Project links and current state", "4. Useful local commands", "6. GitHub access workflow", "7. Issues awaiting resolution", "9. Document map"],
-    "Mission_Endowment_Data_Review_Log.docx": ["2.1. Annual-summary discrepancy", "Appendix A. Records still Unassigned", "Appendix B. Inferred regions requiring review", "Appendix C. Records without coordinates"],
+    "Mission_Endowment_Restart_Guide.docx": ["1. Project links and current state", "4. Useful local commands", "6. GitHub access workflow", "7. Issues awaiting resolution", "9. Document map", "341 itemized disbursements, 2005–2026, totaling $508,446", "ME Distributions Graphs 2005 - 2026_updated.xlsx", "There was no unpublished local work"],
+    "Mission_Endowment_Data_Review_Log.docx": ["2.1. Annual-summary reconciliation", "Appendix A. Records still Unassigned", "Appendix B. Inferred regions requiring review", "Appendix C. Records without coordinates", "341 / $508,446", "No records remain Unassigned", "One itemized row has no coordinate pair"],
     "Mission_Endowment_Collaborator_Feedback_Log.docx": ["2. Suggested review sequence", "3. Discussion prompts", "4. Feedback register", "5. Design decisions"]
 }
 for filename, phrases in handoff_requirements.items():
@@ -58,9 +58,9 @@ for filename, phrases in handoff_requirements.items():
     handoff[filename] = {"status": "passed", "bytes": path.stat().st_size, "paragraphs": len(document.paragraphs), "tables": len(document.tables)}
 
 data_document = Document(ROOT / "Mission_Endowment_Data_Review_Log.docx")
-assert len(data_document.tables[4].rows) == 42
-assert len(data_document.tables[5].rows) == 51
-assert len(data_document.tables[6].rows) == 13
+assert len(data_document.tables[4].rows) == 1
+assert len(data_document.tables[5].rows) == 1
+assert len(data_document.tables[6].rows) == 2
 feedback_document = Document(ROOT / "Mission_Endowment_Collaborator_Feedback_Log.docx")
 assert len(feedback_document.tables[2].rows) == 13
 
