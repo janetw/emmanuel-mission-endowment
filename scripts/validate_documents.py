@@ -27,13 +27,20 @@ required = [
     "11. GitHub access: add, revoke, and current status",
     "the local GitHub CLI OAuth token was revoked",
     "gh auth login --hostname github.com --git-protocol https --web",
-    "Settings → Applications → Authorized OAuth Apps → GitHub CLI → Revoke"
+    "Settings → Applications → Authorized OAuth Apps → GitHub CLI → Revoke",
+    "12. Legal and compliance considerations for an informational nonprofit website",
+    "General U.S. planning information, not legal advice",
+    "WCAG 2.1 or 2.2 AA",
+    "OpenStreetMap tiles and links to a Google Form",
+    "state charitable-registration and disclosure requirements",
+    "Form 990",
+    "Practical baseline for the current informational site"
 ]
 assert all(item in word_text for item in required)
 assert all(item in pdf_text for item in required)
 assert len(pdf.pages) >= 5
 assert all(len(text.strip()) > 500 for text in pdf_pages)
-assert len(word.tables) == 8
+assert len(word.tables) == 9
 assert len(word.paragraphs) > 50
 
 handoff = {}

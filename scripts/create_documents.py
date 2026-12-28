@@ -143,6 +143,18 @@ sections = [
             "For future deployments requiring technically repository-limited access, consider a fine-grained personal access token restricted to janetw/emmanuel-mission-endowment with only the permissions required for that task.",
             "Never commit tokens, credential files, or local GitHub CLI configuration. The project’s .gitignore excludes the local tools directory and authentication log."
         ])
+    ]),
+    ("12. Legal and compliance considerations for an informational nonprofit website", [
+        ("paragraph", "General U.S. planning information, not legal advice: applicable federal, state, and international requirements depend on the organization, its activities, and its visitors. A small nonprofit’s purely informational website generally has no special nonprofit-specific design code, but the following areas require review."),
+        ("bullets", [
+            "Accessibility: ADA obligations may apply, particularly when a website connects to services open to the public. Use WCAG 2.1 or 2.2 AA as the practical design target. Department of Justice guidance: https://www.ada.gov/resources/web-guidance/.",
+            "Privacy: a static site without analytics, cookies, accounts, or forms has relatively little privacy exposure, but hosting providers and external services may still receive IP addresses. This dashboard loads OpenStreetMap tiles and links to a Google Form for nominations. Provide a brief privacy and external-services notice identifying those third parties and explaining what occurs when a visitor uses them.",
+            "Donations: adding a Donate button or otherwise soliciting contributions can trigger state charitable-registration and disclosure requirements. Review the rules in each applicable state before enabling solicitations.",
+            "Financial disclosures: organizations required to file Form 990 generally must make it available for public inspection, but this does not usually require website publication. Churches often have different filing rules. IRS guidance: https://www.irs.gov/charities-non-profits/public-disclosure-and-availability-of-exempt-organization-returns-and-applications-public-disclosure-overview.",
+            "Content rights and accuracy: use properly licensed photographs, fonts, maps, and logos; provide required attribution, including OpenStreetMap attribution; and keep organizational and financial statements accurate.",
+            "Future data collection: collecting names, email addresses, nominations, donations, or information from children introduces additional privacy, security, consent, and records-handling obligations. Review those requirements before enabling the feature."
+        ]),
+        ("callout", "Practical baseline for the current informational site: maintain accessibility, accurate content, appropriate attribution, and a short privacy and external-services notice. Obtain jurisdiction-specific legal review before adding donations or substantial personal-data collection.")
     ])
 ]
 
