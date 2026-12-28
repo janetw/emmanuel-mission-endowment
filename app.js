@@ -129,6 +129,12 @@
       renderTimeChart();
     }));
     $("reset-filters").addEventListener("click", resetFilters);
+    $("read-more").addEventListener("click", () => {
+      const expanded = $("read-more").getAttribute("aria-expanded") === "true";
+      $("read-more").setAttribute("aria-expanded", String(!expanded));
+      $("read-more").textContent = expanded ? "Read More" : "Read Less";
+      $("mission-endowment-history").hidden = expanded;
+    });
     $("time-chart").addEventListener("click", selectChartYear);
     $("time-chart").addEventListener("keydown", event => {
       if (event.key !== "Enter" && event.key !== " ") return;

@@ -25,6 +25,16 @@ with sync_playwright() as playwright:
     assert "unassigned" not in page.locator("body").inner_text().lower()
     results["initial_render"] = "passed"
 
+    assert page.locator("#mission-endowment-history").is_hidden()
+    page.locator("#read-more").click()
+    assert page.locator("#read-more").get_attribute("aria-expanded") == "true"
+    assert page.locator("#read-more").inner_text() == "Read Less"
+    assert page.locator("#mission-endowment-history").is_visible()
+    page.locator("#read-more").click()
+    assert page.locator("#read-more").get_attribute("aria-expanded") == "false"
+    assert page.locator("#mission-endowment-history").is_hidden()
+    results["read_more_toggle"] = "passed"
+
     page.locator("[data-metric='count']").click()
     assert page.locator("[data-metric='count']").get_attribute("aria-pressed") == "true"
     page.locator("[data-time-view='cumulative']").click()
