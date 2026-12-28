@@ -14,9 +14,9 @@ with sync_playwright() as playwright:
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.goto((ROOT / "index.html").as_uri(), wait_until="domcontentloaded")
-    page.wait_for_selector("#metric-grants:text-is('342')")
-    assert page.locator("#metric-total").inner_text() == "$509,827"
-    assert page.locator("#metric-organizations").inner_text() == "100"
+    page.wait_for_selector("#metric-grants:text-is('341')")
+    assert page.locator("#metric-total").inner_text() == "$508,446"
+    assert page.locator("#metric-organizations").inner_text() == "97"
     assert page.locator("#time-chart .chart-bar").count() > 0
     assert page.locator("#record-table-body tr").count() == 20
     results["initial_render"] = "passed"
@@ -47,7 +47,7 @@ with sync_playwright() as playwright:
 
     for area in ["L", "R", "G"]:
         page.locator(f"#region-buttons [data-region='{area}']").click()
-    assert page.locator("#metric-grants").inner_text() == "41"
+    assert page.locator("#metric-grants").inner_text() == "0"
     page.locator("#reset-filters").click()
     page.locator("#region-chart [data-only-region='L']").click()
     assert page.locator("#region-buttons [data-region='L']").get_attribute("aria-pressed") == "true"
@@ -71,11 +71,11 @@ with sync_playwright() as playwright:
     assert page.locator("#dialog-table-body tr").count() > 0
     page.locator("#dialog-close").click()
     page.locator("#toggle-organizations").click()
-    assert page.locator("#organization-table-body tr").count() == 100
+    assert page.locator("#organization-table-body tr").count() == 97
     results["organization_details_and_table"] = "passed"
 
     page.locator("#records-next").click()
-    assert "Showing 21–40 of 342 records" == page.locator("#record-range").inner_text()
+    assert "Showing 21–40 of 341 records" == page.locator("#record-range").inner_text()
     page.locator("#records-previous").click()
     with page.expect_download() as download_info:
         page.locator("#download-csv").click()
@@ -83,11 +83,11 @@ with sync_playwright() as playwright:
     csv_path = ROOT / "validation" / "filtered-export.csv"
     download.save_as(csv_path)
     lines = csv_path.read_text(encoding="utf-8-sig").splitlines()
-    assert len(lines) == 343
+    assert len(lines) == 342
     results["pagination_and_csv"] = "passed"
 
     assert page.locator("#map-table-body tr").count() > 0
-    assert page.locator("#unmapped-note").inner_text().startswith("12 selected records")
+    assert page.locator("#unmapped-note").inner_text().startswith("1 selected record")
     assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
     page.screenshot(path=ROOT / "validation" / "dashboard-desktop.png", full_page=True)
     results["map_and_desktop_layout"] = "passed"
@@ -100,7 +100,7 @@ with sync_playwright() as playwright:
     mobile = context.new_page()
     mobile.set_viewport_size({"width": 390, "height": 844})
     mobile.goto((ROOT / "index.html").as_uri(), wait_until="domcontentloaded")
-    mobile.wait_for_selector("#metric-grants:text-is('342')")
+    mobile.wait_for_selector("#metric-grants:text-is('341')")
     assert mobile.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
     mobile.screenshot(path=ROOT / "validation" / "dashboard-mobile.png", full_page=True)
     results["mobile_layout"] = "passed"
@@ -112,7 +112,7 @@ with sync_playwright() as playwright:
     fallback = context.new_page()
     fallback.route("**/vendor/leaflet.js", lambda route: route.abort())
     fallback.goto((ROOT / "index.html").as_uri(), wait_until="domcontentloaded")
-    fallback.wait_for_selector("#metric-grants:text-is('342')")
+    fallback.wait_for_selector("#metric-grants:text-is('341')")
     assert fallback.locator("#map-fallback").is_visible()
     assert fallback.locator("#map-table-body tr").count() > 0
     results["map_failure_fallback"] = "passed"

@@ -68,7 +68,9 @@
     $("hero-total").textContent = money.format(meta.itemizedTotal);
     $("hero-years").textContent = `${meta.yearMin}–${meta.yearMax}`;
     $("hero-record-count").textContent = `${meta.recordCount} disbursements`;
-    $("method-inferred").textContent = `${meta.inferredAreaCount} missing regions were inferred only where all classified records for the same trimmed organization name agreed. ${meta.unassignedAreaCount} records remain Unassigned.`;
+    $("method-inferred").textContent = meta.inferredAreaCount || meta.unassignedAreaCount
+      ? `${meta.inferredAreaCount} missing regions were inferred only where all classified records for the same trimmed organization name agreed. ${meta.unassignedAreaCount} records remain Unassigned.`
+      : "All records have Local, Regional, or Global classifications supplied by the source workbook.";
     renderHeroSpark();
     bindEvents();
     initializeMap();

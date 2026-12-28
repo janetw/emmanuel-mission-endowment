@@ -7,7 +7,7 @@ import re
 from openpyxl import load_workbook
 
 ROOT = Path(__file__).resolve().parent.parent
-SOURCE = ROOT / "ME Distributions Graphs 2005 - 2026.xlsx"
+SOURCE = ROOT / "ME Distributions Graphs 2005 - 2026_updated.xlsx"
 DATA = ROOT / "data"
 
 
@@ -84,9 +84,15 @@ for row in annual:
             "difference": difference,
         })
 
-assert len(records) == 342
-assert itemized_total == money(summary.cell(350, 8).value)
-assert round(annual_total + 792, 2) == itemized_total
+summary_total = next(
+    money(row[7])
+    for row in summary.iter_rows(values_only=True)
+    if clean(row[1]) == "Total" and isinstance(row[7], (int, float))
+)
+
+assert len(records) == 341
+assert itemized_total == summary_total
+assert annual_total == itemized_total
 assert all(record["organization"] for record in records)
 assert all(record["amount"] > 0 for record in records)
 assert all((record["latitude"] is None) == (record["longitude"] is None) for record in records)
