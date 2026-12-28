@@ -9,14 +9,12 @@ window.MISSION_DATA = {
     "yearMax": 2026,
     "rawOrganizationCount": 97,
     "inferredAreaCount": 0,
-    "unassignedAreaCount": 0,
     "unmappedCount": 1,
     "discrepancies": [],
     "areaDefinitions": {
       "L": "Local",
       "R": "Regional",
-      "G": "Global",
-      "U": "Unassigned"
+      "G": "Global"
     },
     "method": "All dashboard amounts are calculated from itemized records. Whitespace is trimmed. Missing areas are inferred only when all classified records for the same trimmed organization name share one area. No uncertain organization aliases are merged."
   },

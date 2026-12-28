@@ -9,8 +9,8 @@
 
   const records = payload.disbursements;
   const meta = payload.metadata;
-  const areas = ["L", "R", "G", "U"];
-  const colors = { L: "#28746d", R: "#c78f42", G: "#6383a5", U: "#a5aaa5" };
+  const areas = ["L", "R", "G"];
+  const colors = { L: "#28746d", R: "#c78f42", G: "#6383a5" };
   const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
   const exactMoney = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", minimumFractionDigits: 2 });
   const number = new Intl.NumberFormat("en-US");
@@ -39,7 +39,7 @@
   const escapeHtml = value => String(value ?? "").replace(/[&<>'"]/g, character => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" })[character]);
   const sum = (items, key = "amount") => items.reduce((total, item) => total + (key === "count" ? 1 : item[key]), 0);
   const formatValue = value => state.metric === "amount" ? money.format(value) : number.format(value);
-  const regionName = code => meta.areaDefinitions[code] || "Unassigned";
+  const regionName = code => meta.areaDefinitions[code] || "Not recorded";
   const locationName = record => [record.city, record.state, record.country].filter(Boolean).join(", ") || "Not recorded";
   const compactValue = value => {
     if (state.metric === "count") return number.format(value);
@@ -68,8 +68,8 @@
     $("hero-total").textContent = money.format(meta.itemizedTotal);
     $("hero-years").textContent = `${meta.yearMin}–${meta.yearMax}`;
     $("hero-record-count").textContent = `${meta.recordCount} disbursements`;
-    $("method-inferred").textContent = meta.inferredAreaCount || meta.unassignedAreaCount
-      ? `${meta.inferredAreaCount} missing regions were inferred only where all classified records for the same trimmed organization name agreed. ${meta.unassignedAreaCount} records remain Unassigned.`
+    $("method-inferred").textContent = meta.inferredAreaCount
+      ? `${meta.inferredAreaCount} missing regions were inferred only where all classified records for the same trimmed organization name agreed.`
       : "All records have Local, Regional, or Global classifications supplied by the source workbook.";
     renderHeroSpark();
     bindEvents();
@@ -329,8 +329,6 @@
     });
     const maximum = Math.max(1, ...groups.map(group => group.value));
     $("region-chart").innerHTML = groups.map(group => `<div class="region-row"><button class="region-row-label" data-only-region="${group.area}" title="Show only ${regionName(group.area)}" style="border:0;background:none;padding:0;text-align:left;cursor:pointer"><i style="background:${colors[group.area]}"></i>${regionName(group.area)}</button><div class="region-bar-track"><div class="region-bar-fill" style="width:${group.value / maximum * 100}%;background:${colors[group.area]}"></div></div><div class="region-values"><strong>${formatValue(group.value)}</strong><span>${(group.value / total * 100).toFixed(1)}%</span></div></div>`).join("");
-    const unassigned = filtered.filter(record => record.area === "U").length;
-    $("unassigned-note").textContent = `${unassigned} selected record${unassigned === 1 ? "" : "s"} remain Unassigned.`;
   }
 
   function organizationGroups() {
@@ -368,7 +366,7 @@
       return (left - right) * state.orgDirection;
     });
     const visible = state.showAllOrganizations ? groups : groups.slice(0, 10);
-    $("organization-table-body").innerHTML = visible.length ? visible.map(group => `<tr><td><button class="org-button" type="button" data-organization="${escapeHtml(group.organization)}">${escapeHtml(group.organization)}</button></td><td>${group.areas.length === 1 ? areaPill(group.areas[0]) : '<span class="pill pill-U">Multiple</span>'}</td><td>${group.years[0]}${group.years.at(-1) !== group.years[0] ? `–${group.years.at(-1)}` : ""}</td><td>${group.count}</td><td class="amount">${money.format(group.amount)}</td></tr>`).join("") : '<tr><td colspan="5" class="empty-cell">No organizations match these filters.</td></tr>';
+    $("organization-table-body").innerHTML = visible.length ? visible.map(group => `<tr><td><button class="org-button" type="button" data-organization="${escapeHtml(group.organization)}">${escapeHtml(group.organization)}</button></td><td>${group.areas.length === 1 ? areaPill(group.areas[0]) : '<span class="pill pill-multiple">Multiple</span>'}</td><td>${group.years[0]}${group.years.at(-1) !== group.years[0] ? `–${group.years.at(-1)}` : ""}</td><td>${group.count}</td><td class="amount">${money.format(group.amount)}</td></tr>`).join("") : '<tr><td colspan="5" class="empty-cell">No organizations match these filters.</td></tr>';
     $("toggle-organizations").hidden = groups.length <= 10;
     $("toggle-organizations").textContent = state.showAllOrganizations ? "Show top 10 organizations" : `Show all ${groups.length} organizations`;
   }

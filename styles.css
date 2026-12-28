@@ -13,7 +13,6 @@
   --local: #28746d;
   --regional: #c78f42;
   --global: #6383a5;
-  --unassigned: #a5aaa5;
   --shadow: 0 12px 40px rgba(23, 59, 58, .07);
   --radius: 18px;
 }
@@ -174,7 +173,7 @@ td:first-child { font-weight: 600; }
 .pill-L { color: #1f6962; background: #e2efeb; }
 .pill-R { color: #80521b; background: #f5ead8; }
 .pill-G { color: #455f7c; background: #e6edf4; }
-.pill-U { color: #56615b; background: #eceeea; }
+.pill-multiple { color: #56615b; background: #eceeea; }
 .inferred-flag { display: block; margin-top: 4px; color: #8a622d; font-size: 8px; text-transform: uppercase; letter-spacing: .05em; }
 .table-more { margin: 14px auto; display: flex; }
 .empty-cell { text-align: center !important; padding: 40px; color: var(--muted); }

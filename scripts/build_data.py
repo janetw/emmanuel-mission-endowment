@@ -93,6 +93,7 @@ summary_total = next(
 assert len(records) == 341
 assert itemized_total == summary_total
 assert annual_total == itemized_total
+assert all(record["area"] in {"L", "R", "G"} for record in records)
 assert all(record["organization"] for record in records)
 assert all(record["amount"] > 0 for record in records)
 assert all((record["latitude"] is None) == (record["longitude"] is None) for record in records)
@@ -109,10 +110,9 @@ payload = {
         "yearMax": max(record["year"] for record in records),
         "rawOrganizationCount": len(set(record["organization"] for record in records)),
         "inferredAreaCount": sum(record["areaInferred"] for record in records),
-        "unassignedAreaCount": sum(record["area"] == "U" for record in records),
         "unmappedCount": sum(record["latitude"] is None for record in records),
         "discrepancies": discrepancies,
-        "areaDefinitions": {"L": "Local", "R": "Regional", "G": "Global", "U": "Unassigned"},
+        "areaDefinitions": {"L": "Local", "R": "Regional", "G": "Global"},
         "method": "All dashboard amounts are calculated from itemized records. Whitespace is trimmed. Missing areas are inferred only when all classified records for the same trimmed organization name share one area. No uncertain organization aliases are merged.",
     },
     "annualSummary": annual,

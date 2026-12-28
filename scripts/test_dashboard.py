@@ -19,6 +19,10 @@ with sync_playwright() as playwright:
     assert page.locator("#metric-organizations").inner_text() == "97"
     assert page.locator("#time-chart .chart-bar").count() > 0
     assert page.locator("#record-table-body tr").count() == 20
+    assert page.locator("#region-buttons button").count() == 3
+    assert page.locator("#region-chart .region-row").count() == 3
+    assert page.locator("#time-legend span").count() == 3
+    assert "unassigned" not in page.locator("body").inner_text().lower()
     results["initial_render"] = "passed"
 
     page.locator("[data-metric='count']").click()
