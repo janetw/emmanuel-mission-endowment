@@ -40,18 +40,18 @@ sections = [
     ]),
     ("3. Data review and confirmed findings", [
         ("table", ["Workbook tab", "Review findings"], [
-            ["Summary", "342 itemized disbursements covering 2005–2026 and totaling $509,826.55. The tab heading says “2006 through 2026,” although its records include 2005."],
-            ["Orgs", "87 organization-name entries. Includes whitespace inconsistencies, possible aliases, and selection guidance such as “please select Global Refuge.” This is a reference list, not an authoritative list of all itemized organizations."],
-            ["Fund Bal and Distributions", "Balances for 2004–2026 and annual distributions for 2005–2026 totaling $509,034.55."]
+            ["Summary", "341 itemized disbursements covering 2005–2026 and totaling $508,446. The tab heading correctly says “2005 through 2026.”"],
+            ["Orgs", "96 organization-name entries and 97 distinct normalized names in itemized rows. Includes whitespace inconsistencies and possible aliases. This is a reference list, not an authoritative list of all itemized organizations."],
+            ["Fund Bal and Distributions", "Balances for 2004–2026 and annual distributions for 2005–2026 totaling $508,446."]
         ]),
         ("bullets", [
-            "The itemized total exceeds the annual-summary total by $792: $339 in 2025 and $453 in 2026. The cause is uncertain; no adjustment has been made.",
-            "Ninety-one itemized rows originally lacked a region. Fifty received unambiguous inferred classifications; 41 remain Unassigned.",
-            "Twelve records have no coordinate pair and cannot be mapped.",
+            "Itemized records and the annual summary both total $508,446, and their totals match in every year.",
+            "All 341 records have Local, Regional, or Global classifications in the source workbook. No regions were inferred and none remain Unassigned.",
+            "One record has no coordinate pair and cannot be mapped.",
             "The spreadsheet contains records beginning in 2005, while the church website says the first disbursement was in 2007. This narrative discrepancy remains unresolved.",
             "Coordinates and organization aliases have not been independently verified."
         ]),
-        ("callout", "Publication rule: headline and filtered totals are calculated from the itemized rows. The annual summary remains available for reconciliation but does not drive the dashboard.")
+        ("callout", "Publication rule: headline and filtered totals are calculated from the itemized rows. The annual summary reconciles exactly with those records and remains available for future validation.")
     ]),
     ("4. Experience and visual design", [
         ("paragraph", "The page uses a warm, church-compatible visual system: deep green, teal, muted gold, cream, and white; serif display typography with readable sans-serif controls; restrained motion; responsive cards; and clear focus states."),
@@ -90,7 +90,7 @@ sections = [
     ("7. Data preparation and transparency", [
         ("bullets", [
             "The import script reads all itemized rows and the annual summary, normalizes whitespace, performs conservative region inference, and generates JSON plus a browser-loadable JavaScript data file.",
-            "Validation checks record count, positive amounts, organization presence, coordinate pairs and ranges, workbook total reconciliation, and the known $792 annual-summary difference.",
+            "Validation checks record count, positive amounts, organization presence, coordinate pairs and ranges, workbook total reconciliation, and exact agreement between itemized and annual totals.",
             "A Methodology section documents coverage, calculation precedence, name handling, inference, missing coordinates, and the 2005/2007 narrative discrepancy.",
             "The map labels points as recipient locations—not necessarily the places where services were delivered.",
             "No missing coordinates or uncertain organization aliases are silently repaired."
@@ -110,8 +110,8 @@ sections = [
     ]),
     ("9. Verification and release checklist", [
         ("bullets", [
-            "Reconcile the imported 342 records and $509,826.55 total with the workbook.",
-            "Verify yearly totals, organization aggregation, all filters, region inference, map grouping, pagination, dialogs, and CSV export.",
+            "Reconcile the imported 341 records and $508,446 total with the workbook.",
+            "Verify yearly totals, organization aggregation, all filters, region classifications, map grouping, pagination, dialogs, and CSV export.",
             "Test mobile layouts, keyboard operation, readable contrast, accessible names, and no-data states.",
             "Check JavaScript and Python syntax, document rendering, local file availability, and map-failure fallback.",
             "Re-run validation after substantive changes and publish through the confirmed GitHub Pages workflow."
@@ -120,10 +120,8 @@ sections = [
     ("10. Deferred decisions and uncertainty", [
         ("table", ["Item", "Required decision or follow-up"], [
             ["First-disbursement narrative", "Church review is needed to reconcile the website’s 2007 statement with spreadsheet records beginning in 2005."],
-            ["Annual-summary difference", "Church review is needed to explain the $339 difference in 2025 and $453 difference in 2026."],
             ["Organization aliases", "Only merge name variants after review; no uncertain aliases are combined in this release."],
-            ["Unassigned regions", "Review the remaining 41 records before assigning classifications."],
-            ["Coordinates", "Verify recorded locations before adding or correcting coordinates."],
+            ["Coordinates", "Verify recorded locations and review the single unmapped record before adding or correcting coordinates."],
             ["Preview hosting", "Resolved: the public preview is hosted with GitHub Pages at https://janetw.github.io/emmanuel-mission-endowment/ from the main branch of janetw/emmanuel-mission-endowment."],
             ["Squarespace integration", "Deferred. Any later embedding or integration will be handled separately with the website developer."]
         ])
@@ -218,7 +216,7 @@ def build_word():
     subtitle.runs[0].font.color.rgb = RGBColor.from_string("64736F")
     summary = document.add_table(rows=1, cols=3)
     summary.alignment = WD_TABLE_ALIGNMENT.CENTER
-    for cell, value, label in zip(summary.rows[0].cells, ["$509,826.55", "342", "2005–2026"], ["ITEMIZED TOTAL", "DISBURSEMENTS", "COVERAGE"]):
+    for cell, value, label in zip(summary.rows[0].cells, ["$508,446", "341", "2005–2026"], ["ITEMIZED TOTAL", "DISBURSEMENTS", "COVERAGE"]):
         add_cell_shading(cell, "173B3A")
         paragraph = cell.paragraphs[0]
         paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
@@ -304,7 +302,7 @@ def build_pdf():
         Paragraph(SUBTITLE, subtitle)
     ]
     metric_data = []
-    for value, label in [("$509,826.55", "ITEMIZED TOTAL"), ("342", "DISBURSEMENTS"), ("2005–2026", "COVERAGE")]:
+    for value, label in [("$508,446", "ITEMIZED TOTAL"), ("341", "DISBURSEMENTS"), ("2005–2026", "COVERAGE")]:
         metric_data.append(Paragraph(f"<para alignment='center'><font name='Times-Roman' size='18' color='white'>{value}</font><br/><font name='Helvetica-Bold' size='6.5' color='#e9c68e'>{label}</font></para>", body))
     metrics = Table([metric_data], colWidths=[document.width / 3] * 3)
     metrics.setStyle(TableStyle([("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#173b3a")), ("TOPPADDING", (0, 0), (-1, -1), 14), ("BOTTOMPADDING", (0, 0), (-1, -1), 14), ("VALIGN", (0, 0), (-1, -1), "MIDDLE")]))

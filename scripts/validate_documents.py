@@ -15,13 +15,11 @@ pdf = PdfReader(base.with_suffix(".pdf"))
 pdf_pages = [page.extract_text() for page in pdf.pages]
 pdf_text = " ".join("\n".join(pdf_pages).split())
 required = [
-    "$509,826.55",
-    "$509,034.55",
-    "$792",
-    "Ninety-one",
-    "Fifty",
-    "41 remain Unassigned",
-    "Twelve records",
+    "$508,446",
+    "341 itemized disbursements",
+    "All 341 records",
+    "No regions were inferred and none remain Unassigned",
+    "One record has no coordinate pair",
     "2005/2007",
     "10. Deferred decisions and uncertainty",
     "11. GitHub access: add, revoke, and current status",
