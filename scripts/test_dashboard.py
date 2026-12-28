@@ -15,12 +15,18 @@ with sync_playwright() as playwright:
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.goto((ROOT / "index.html").as_uri(), wait_until="domcontentloaded")
     page.wait_for_selector("#metric-grants:text-is('341')")
+    assert page.evaluate("MISSION_DATA.metadata.source") == "ME Distributions Graphs 2005 - 2026_KD.xlsx"
+    assert page.evaluate("MISSION_DATA.disbursements.filter(r => r.area === 'N').length") == 109
+    assert page.evaluate("MISSION_DATA.disbursements.some(r => r.area === 'G')") is False
     assert page.locator("#metric-total").inner_text() == "$508,446"
     assert page.locator("#metric-organizations").inner_text() == "97"
     assert page.locator("#time-chart .chart-bar").count() > 0
     assert page.locator("#record-table-body tr").count() == 20
     assert page.locator("#region-buttons button").count() == 3
     assert page.locator("#region-chart .region-row").count() == 3
+    national_label = page.locator("#region-chart [data-only-region='N']")
+    assert national_label.locator("br").count() == 1
+    assert national_label.evaluate("label => label.scrollWidth <= label.clientWidth")
     assert page.locator("#time-legend span").count() == 3
     assert page.locator("[data-metric='amount']").inner_text() == "Funding"
     assert page.locator("[data-metric='count']").inner_text() == "Number of disbursements"
@@ -63,13 +69,13 @@ with sync_playwright() as playwright:
     page.locator("#reset-filters").click()
     results["country_and_search_filters"] = "passed"
 
-    for area in ["L", "R", "G"]:
+    for area in ["L", "R", "N"]:
         page.locator(f"#region-buttons [data-region='{area}']").click()
     assert page.locator("#metric-grants").inner_text() == "0"
     page.locator("#reset-filters").click()
     page.locator("#region-chart [data-only-region='L']").click()
     assert page.locator("#region-buttons [data-region='L']").get_attribute("aria-pressed") == "true"
-    assert page.locator("#region-buttons [data-region='G']").get_attribute("aria-pressed") == "false"
+    assert page.locator("#region-buttons [data-region='N']").get_attribute("aria-pressed") == "false"
     page.locator("#reset-filters").click()
     results["region_filters"] = "passed"
 

@@ -1,6 +1,6 @@
 window.MISSION_DATA = {
   "metadata": {
-    "source": "ME Distributions Graphs 2005 - 2026_updated.xlsx",
+    "source": "ME Distributions Graphs 2005 - 2026_KD.xlsx",
     "recordCount": 341,
     "itemizedTotal": 508446.0,
     "annualSummaryTotal": 508446.0,
@@ -14,7 +14,7 @@ window.MISSION_DATA = {
     "areaDefinitions": {
       "L": "Local",
       "R": "Regional",
-      "G": "Global"
+      "N": "National/International"
     },
     "method": "All dashboard amounts are calculated from itemized records. Whitespace is trimmed. Missing areas are inferred only when all classified records for the same trimmed organization name share one area. No uncertain organization aliases are merged."
   },
@@ -194,7 +194,7 @@ window.MISSION_DATA = {
     {
       "id": 3,
       "sourceRow": 8,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Anandaban Leprosy Hospital",
@@ -210,7 +210,7 @@ window.MISSION_DATA = {
     {
       "id": 4,
       "sourceRow": 9,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Arkansas Rice Depot",
@@ -226,7 +226,7 @@ window.MISSION_DATA = {
     {
       "id": 5,
       "sourceRow": 10,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Casa Della Gioia Centre",
@@ -242,7 +242,7 @@ window.MISSION_DATA = {
     {
       "id": 6,
       "sourceRow": 11,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Casa Della Gioia Centre",
@@ -258,7 +258,7 @@ window.MISSION_DATA = {
     {
       "id": 7,
       "sourceRow": 12,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Central Asia Institute",
@@ -274,7 +274,7 @@ window.MISSION_DATA = {
     {
       "id": 8,
       "sourceRow": 13,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Central Asia Institute",
@@ -562,7 +562,7 @@ window.MISSION_DATA = {
     {
       "id": 26,
       "sourceRow": 31,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Confraternity of St. James",
@@ -578,7 +578,7 @@ window.MISSION_DATA = {
     {
       "id": 27,
       "sourceRow": 32,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Doctors Without Borders",
@@ -594,7 +594,7 @@ window.MISSION_DATA = {
     {
       "id": 28,
       "sourceRow": 33,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Dougbe River School in Liberia",
@@ -610,7 +610,7 @@ window.MISSION_DATA = {
     {
       "id": 29,
       "sourceRow": 34,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Dougbe River School in Liberia",
@@ -690,7 +690,7 @@ window.MISSION_DATA = {
     {
       "id": 34,
       "sourceRow": 39,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Emmanuel Baptist Church Bocono Venezuela Medical Mission Trip",
@@ -1394,8 +1394,8 @@ window.MISSION_DATA = {
     {
       "id": 78,
       "sourceRow": 83,
-      "area": "L",
-      "areaOriginal": "L",
+      "area": "N",
+      "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Emmanuel Lutheran Church - Piecemakers",
       "action": "Shipping for quilts, baby & school kits",
@@ -1410,8 +1410,8 @@ window.MISSION_DATA = {
     {
       "id": 79,
       "sourceRow": 84,
-      "area": "L",
-      "areaOriginal": "L",
+      "area": "N",
+      "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Emmanuel Lutheran Church - Piecemakers",
       "action": "Shipping for quilts, baby & school kits",
@@ -1426,8 +1426,8 @@ window.MISSION_DATA = {
     {
       "id": 80,
       "sourceRow": 85,
-      "area": "L",
-      "areaOriginal": "L",
+      "area": "N",
+      "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Emmanuel Lutheran Church - Piecemakers",
       "action": "Shipping for quilts, baby & school kits",
@@ -1442,7 +1442,7 @@ window.MISSION_DATA = {
     {
       "id": 81,
       "sourceRow": 86,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Emmanuel Lutheran Church - Piecemakers",
@@ -1458,7 +1458,7 @@ window.MISSION_DATA = {
     {
       "id": 82,
       "sourceRow": 87,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Emmanuel Lutheran Church - Piecemakers",
@@ -1474,7 +1474,7 @@ window.MISSION_DATA = {
     {
       "id": 83,
       "sourceRow": 88,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Emmanuel Lutheran Church - Piecemakers",
@@ -1490,7 +1490,7 @@ window.MISSION_DATA = {
     {
       "id": 84,
       "sourceRow": 89,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Emmanuel Lutheran Church - Piecemakers",
@@ -1506,7 +1506,7 @@ window.MISSION_DATA = {
     {
       "id": 85,
       "sourceRow": 90,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Emmanuel Lutheran Church - Piecemakers",
@@ -1522,7 +1522,7 @@ window.MISSION_DATA = {
     {
       "id": 86,
       "sourceRow": 91,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Emmanuel Lutheran Church - Saving Grace",
@@ -1890,7 +1890,7 @@ window.MISSION_DATA = {
     {
       "id": 109,
       "sourceRow": 114,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Evangelical Lutheran Church in America",
@@ -1906,7 +1906,7 @@ window.MISSION_DATA = {
     {
       "id": 110,
       "sourceRow": 115,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Evangelical Lutheran Church in America",
@@ -1922,7 +1922,7 @@ window.MISSION_DATA = {
     {
       "id": 111,
       "sourceRow": 116,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Evangelical Lutheran Church in America",
@@ -1938,23 +1938,7 @@ window.MISSION_DATA = {
     {
       "id": 112,
       "sourceRow": 117,
-      "area": "G",
-      "areaOriginal": "G",
-      "areaInferred": false,
-      "organization": "Evangelical Lutheran Church in America",
-      "action": "Parish education",
-      "country": "US",
-      "state": "IL",
-      "city": "Chicago",
-      "year": 2010,
-      "amount": 639.0,
-      "latitude": 41.8853,
-      "longitude": -87.6221
-    },
-    {
-      "id": 113,
-      "sourceRow": 118,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Evangelical Lutheran Church in America",
@@ -1968,9 +1952,9 @@ window.MISSION_DATA = {
       "longitude": -87.6221
     },
     {
-      "id": 114,
-      "sourceRow": 119,
-      "area": "G",
+      "id": 113,
+      "sourceRow": 118,
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Evangelical Lutheran Church in America",
@@ -1984,9 +1968,9 @@ window.MISSION_DATA = {
       "longitude": -87.6221
     },
     {
-      "id": 115,
-      "sourceRow": 120,
-      "area": "G",
+      "id": 114,
+      "sourceRow": 119,
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Evangelical Lutheran Church in America",
@@ -2000,9 +1984,9 @@ window.MISSION_DATA = {
       "longitude": -87.6221
     },
     {
-      "id": 116,
-      "sourceRow": 121,
-      "area": "G",
+      "id": 115,
+      "sourceRow": 120,
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Evangelical Lutheran Church in America",
@@ -2012,6 +1996,22 @@ window.MISSION_DATA = {
       "city": "Chicago",
       "year": 2023,
       "amount": 1821.0,
+      "latitude": 41.8853,
+      "longitude": -87.6221
+    },
+    {
+      "id": 116,
+      "sourceRow": 121,
+      "area": "N",
+      "areaOriginal": "G",
+      "areaInferred": false,
+      "organization": "Evangelical Lutheran Church in America",
+      "action": "Parish education",
+      "country": "US",
+      "state": "IL",
+      "city": "Chicago",
+      "year": 2010,
+      "amount": 639.0,
       "latitude": 41.8853,
       "longitude": -87.6221
     },
@@ -2226,7 +2226,7 @@ window.MISSION_DATA = {
     {
       "id": 130,
       "sourceRow": 135,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Friends of Mwangaza",
@@ -2242,7 +2242,7 @@ window.MISSION_DATA = {
     {
       "id": 131,
       "sourceRow": 136,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Friends of Mwangaza",
@@ -2258,7 +2258,7 @@ window.MISSION_DATA = {
     {
       "id": 132,
       "sourceRow": 137,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Global Refuge (formerly Lutheran Immigration and Refugee Service)",
@@ -2274,7 +2274,7 @@ window.MISSION_DATA = {
     {
       "id": 133,
       "sourceRow": 138,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Global Refuge (formerly Lutheran Immigration and Refugee Service)",
@@ -2290,7 +2290,7 @@ window.MISSION_DATA = {
     {
       "id": 134,
       "sourceRow": 139,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Global Refuge (formerly Lutheran Immigration and Refugee Service)",
@@ -2306,7 +2306,7 @@ window.MISSION_DATA = {
     {
       "id": 135,
       "sourceRow": 140,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Global Refuge (formerly Lutheran Immigration and Refugee Service)",
@@ -2322,7 +2322,7 @@ window.MISSION_DATA = {
     {
       "id": 136,
       "sourceRow": 141,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Global Refuge (formerly Lutheran Immigration and Refugee Service)",
@@ -2338,7 +2338,7 @@ window.MISSION_DATA = {
     {
       "id": 137,
       "sourceRow": 142,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Global Refuge (formerly Lutheran Immigration and Refugee Service)",
@@ -2354,7 +2354,7 @@ window.MISSION_DATA = {
     {
       "id": 138,
       "sourceRow": 143,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Global Refuge (formerly Lutheran Immigration and Refugee Service)",
@@ -2370,7 +2370,7 @@ window.MISSION_DATA = {
     {
       "id": 139,
       "sourceRow": 144,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Grace Lutheran Church",
@@ -2610,7 +2610,7 @@ window.MISSION_DATA = {
     {
       "id": 154,
       "sourceRow": 159,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Illinois Baptist College",
@@ -2642,7 +2642,7 @@ window.MISSION_DATA = {
     {
       "id": 156,
       "sourceRow": 161,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "International Rescue Committee - National",
@@ -2658,7 +2658,7 @@ window.MISSION_DATA = {
     {
       "id": 157,
       "sourceRow": 162,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "International Rescue Committee - National",
@@ -2706,7 +2706,7 @@ window.MISSION_DATA = {
     {
       "id": 160,
       "sourceRow": 165,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Kihei Lutheran Church",
@@ -2802,7 +2802,7 @@ window.MISSION_DATA = {
     {
       "id": 166,
       "sourceRow": 171,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Lugala Lutheran Hospital",
@@ -2818,7 +2818,7 @@ window.MISSION_DATA = {
     {
       "id": 167,
       "sourceRow": 172,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Lugala Lutheran Hospital",
@@ -2850,8 +2850,8 @@ window.MISSION_DATA = {
     {
       "id": 169,
       "sourceRow": 174,
-      "area": "R",
-      "areaOriginal": "R",
+      "area": "L",
+      "areaOriginal": "L",
       "areaInferred": false,
       "organization": "Lutheran Campus Ministry - University of Idaho",
       "action": "General operations",
@@ -2866,8 +2866,8 @@ window.MISSION_DATA = {
     {
       "id": 170,
       "sourceRow": 175,
-      "area": "R",
-      "areaOriginal": "R",
+      "area": "L",
+      "areaOriginal": "L",
       "areaInferred": false,
       "organization": "Lutheran Campus Ministry - University of Idaho",
       "action": "General operations",
@@ -2898,8 +2898,8 @@ window.MISSION_DATA = {
     {
       "id": 172,
       "sourceRow": 177,
-      "area": "R",
-      "areaOriginal": "R",
+      "area": "L",
+      "areaOriginal": "L",
       "areaInferred": false,
       "organization": "Lutheran Campus Ministry - University of Idaho",
       "action": "General operations",
@@ -3170,7 +3170,7 @@ window.MISSION_DATA = {
     {
       "id": 189,
       "sourceRow": 194,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Lutheran Church in Liberia",
@@ -3186,7 +3186,7 @@ window.MISSION_DATA = {
     {
       "id": 190,
       "sourceRow": 195,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Lutheran Church in Liberia",
@@ -3202,7 +3202,7 @@ window.MISSION_DATA = {
     {
       "id": 191,
       "sourceRow": 196,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Lutheran Church in Liberia",
@@ -3218,7 +3218,7 @@ window.MISSION_DATA = {
     {
       "id": 192,
       "sourceRow": 197,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Lutheran Church in Liberia",
@@ -3234,7 +3234,7 @@ window.MISSION_DATA = {
     {
       "id": 193,
       "sourceRow": 198,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Lutheran Church in Liberia",
@@ -3250,7 +3250,7 @@ window.MISSION_DATA = {
     {
       "id": 194,
       "sourceRow": 199,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Lutheran Church in Liberia",
@@ -3266,7 +3266,7 @@ window.MISSION_DATA = {
     {
       "id": 195,
       "sourceRow": 200,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Lutheran Church in Liberia",
@@ -3362,7 +3362,7 @@ window.MISSION_DATA = {
     {
       "id": 201,
       "sourceRow": 206,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Lutheran Volunteer Corps",
@@ -3378,7 +3378,7 @@ window.MISSION_DATA = {
     {
       "id": 202,
       "sourceRow": 207,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Lutheran World Relief",
@@ -3394,7 +3394,7 @@ window.MISSION_DATA = {
     {
       "id": 203,
       "sourceRow": 208,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Lutheran World Relief",
@@ -3410,7 +3410,7 @@ window.MISSION_DATA = {
     {
       "id": 204,
       "sourceRow": 209,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Lutheran World Relief",
@@ -3426,7 +3426,7 @@ window.MISSION_DATA = {
     {
       "id": 205,
       "sourceRow": 210,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Lutheran World Relief",
@@ -3442,7 +3442,7 @@ window.MISSION_DATA = {
     {
       "id": 206,
       "sourceRow": 211,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Lutheran World Relief",
@@ -3458,7 +3458,7 @@ window.MISSION_DATA = {
     {
       "id": 207,
       "sourceRow": 212,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Lutheran World Relief",
@@ -3474,7 +3474,7 @@ window.MISSION_DATA = {
     {
       "id": 208,
       "sourceRow": 213,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Lutheran World Relief",
@@ -3650,7 +3650,7 @@ window.MISSION_DATA = {
     {
       "id": 219,
       "sourceRow": 224,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Moscow Ecumenical Council",
@@ -3666,7 +3666,7 @@ window.MISSION_DATA = {
     {
       "id": 220,
       "sourceRow": 225,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Moscow Ecumenical Council",
@@ -3682,7 +3682,7 @@ window.MISSION_DATA = {
     {
       "id": 221,
       "sourceRow": 226,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Moscow Ecumenical Council",
@@ -3698,7 +3698,7 @@ window.MISSION_DATA = {
     {
       "id": 222,
       "sourceRow": 227,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Moscow Ecumenical Council",
@@ -3714,7 +3714,7 @@ window.MISSION_DATA = {
     {
       "id": 223,
       "sourceRow": 228,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Moscow Ecumenical Council",
@@ -3730,7 +3730,7 @@ window.MISSION_DATA = {
     {
       "id": 224,
       "sourceRow": 229,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Moscow Ecumenical Council",
@@ -3746,7 +3746,7 @@ window.MISSION_DATA = {
     {
       "id": 225,
       "sourceRow": 230,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Moscow Ecumenical Council",
@@ -3762,7 +3762,7 @@ window.MISSION_DATA = {
     {
       "id": 226,
       "sourceRow": 231,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Moscow Ecumenical Council",
@@ -3778,7 +3778,7 @@ window.MISSION_DATA = {
     {
       "id": 227,
       "sourceRow": 232,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Moscow Ecumenical Council",
@@ -3794,7 +3794,7 @@ window.MISSION_DATA = {
     {
       "id": 228,
       "sourceRow": 233,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Moscow Ecumenical Council",
@@ -3810,7 +3810,7 @@ window.MISSION_DATA = {
     {
       "id": 229,
       "sourceRow": 234,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Moscow Ecumenical Council",
@@ -4066,7 +4066,7 @@ window.MISSION_DATA = {
     {
       "id": 245,
       "sourceRow": 250,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Nikinjiye Organisation",
@@ -4210,7 +4210,7 @@ window.MISSION_DATA = {
     {
       "id": 254,
       "sourceRow": 259,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Operation Bootstrap Africa",
@@ -4354,8 +4354,8 @@ window.MISSION_DATA = {
     {
       "id": 263,
       "sourceRow": 268,
-      "area": "R",
-      "areaOriginal": "R",
+      "area": "L",
+      "areaOriginal": "L",
       "areaInferred": false,
       "organization": "Palouse Habitat for Humanity",
       "action": "General support",
@@ -4546,7 +4546,7 @@ window.MISSION_DATA = {
     {
       "id": 275,
       "sourceRow": 280,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Parkinson Education Program",
@@ -4562,7 +4562,7 @@ window.MISSION_DATA = {
     {
       "id": 276,
       "sourceRow": 281,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Parkinson Education Program",
@@ -4578,7 +4578,7 @@ window.MISSION_DATA = {
     {
       "id": 277,
       "sourceRow": 282,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Parkinson Education Program",
@@ -4594,7 +4594,7 @@ window.MISSION_DATA = {
     {
       "id": 278,
       "sourceRow": 283,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Parkinson Education Program",
@@ -4610,7 +4610,7 @@ window.MISSION_DATA = {
     {
       "id": 279,
       "sourceRow": 284,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Parkinson Education Program",
@@ -4626,7 +4626,7 @@ window.MISSION_DATA = {
     {
       "id": 280,
       "sourceRow": 285,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Prevent Child Abuse America",
@@ -4674,7 +4674,7 @@ window.MISSION_DATA = {
     {
       "id": 283,
       "sourceRow": 288,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Ripple Africa",
@@ -4706,8 +4706,8 @@ window.MISSION_DATA = {
     {
       "id": 285,
       "sourceRow": 290,
-      "area": "R",
-      "areaOriginal": "R",
+      "area": "L",
+      "areaOriginal": "L",
       "areaInferred": false,
       "organization": "Snake River Community Clinic",
       "action": "General support",
@@ -4962,7 +4962,7 @@ window.MISSION_DATA = {
     {
       "id": 301,
       "sourceRow": 306,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "St. Bernard Parish Community Center",
@@ -4978,7 +4978,7 @@ window.MISSION_DATA = {
     {
       "id": 302,
       "sourceRow": 307,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "St. Joseph's School for Boys",
@@ -5042,7 +5042,7 @@ window.MISSION_DATA = {
     {
       "id": 306,
       "sourceRow": 311,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Testimony Faith Homes",
@@ -5090,7 +5090,7 @@ window.MISSION_DATA = {
     {
       "id": 309,
       "sourceRow": 314,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Tumaini Senior Secondary School",
@@ -5106,7 +5106,7 @@ window.MISSION_DATA = {
     {
       "id": 310,
       "sourceRow": 315,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Tumaini Senior Secondary School",
@@ -5122,7 +5122,7 @@ window.MISSION_DATA = {
     {
       "id": 311,
       "sourceRow": 316,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Tumaini Senior Secondary School",
@@ -5138,7 +5138,7 @@ window.MISSION_DATA = {
     {
       "id": 312,
       "sourceRow": 317,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Tumaini Senior Secondary School",
@@ -5154,7 +5154,7 @@ window.MISSION_DATA = {
     {
       "id": 313,
       "sourceRow": 318,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Tumaini Senior Secondary School",
@@ -5170,7 +5170,7 @@ window.MISSION_DATA = {
     {
       "id": 314,
       "sourceRow": 319,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Tumaini Senior Secondary School",
@@ -5186,7 +5186,7 @@ window.MISSION_DATA = {
     {
       "id": 315,
       "sourceRow": 320,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Tumaini Senior Secondary School",
@@ -5202,7 +5202,7 @@ window.MISSION_DATA = {
     {
       "id": 316,
       "sourceRow": 321,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Tumaini Senior Secondary School",
@@ -5218,7 +5218,7 @@ window.MISSION_DATA = {
     {
       "id": 317,
       "sourceRow": 322,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Tumaini Senior Secondary School",
@@ -5234,7 +5234,7 @@ window.MISSION_DATA = {
     {
       "id": 318,
       "sourceRow": 323,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Tumaini Senior Secondary School",
@@ -5250,7 +5250,7 @@ window.MISSION_DATA = {
     {
       "id": 319,
       "sourceRow": 324,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Tumaini Senior Secondary School",
@@ -5266,7 +5266,7 @@ window.MISSION_DATA = {
     {
       "id": 320,
       "sourceRow": 325,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Tumaini Senior Secondary School",
@@ -5282,7 +5282,7 @@ window.MISSION_DATA = {
     {
       "id": 321,
       "sourceRow": 326,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Tumaini Senior Secondary School",
@@ -5298,7 +5298,7 @@ window.MISSION_DATA = {
     {
       "id": 322,
       "sourceRow": 327,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Tumaini Senior Secondary School",
@@ -5314,7 +5314,7 @@ window.MISSION_DATA = {
     {
       "id": 323,
       "sourceRow": 328,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Tumaini Senior Secondary School",
@@ -5330,7 +5330,7 @@ window.MISSION_DATA = {
     {
       "id": 324,
       "sourceRow": 329,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Tumaini Senior Secondary School",
@@ -5346,7 +5346,7 @@ window.MISSION_DATA = {
     {
       "id": 325,
       "sourceRow": 330,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Tumaini Senior Secondary School",
@@ -5362,7 +5362,7 @@ window.MISSION_DATA = {
     {
       "id": 326,
       "sourceRow": 331,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Tumaini Senior Secondary School",
@@ -5378,7 +5378,7 @@ window.MISSION_DATA = {
     {
       "id": 327,
       "sourceRow": 332,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Tumaini Senior Secondary School",
@@ -5394,7 +5394,7 @@ window.MISSION_DATA = {
     {
       "id": 328,
       "sourceRow": 333,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Tumaini Senior Secondary School",
@@ -5410,7 +5410,7 @@ window.MISSION_DATA = {
     {
       "id": 329,
       "sourceRow": 334,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Tumaini Senior Secondary School",
@@ -5426,7 +5426,7 @@ window.MISSION_DATA = {
     {
       "id": 330,
       "sourceRow": 335,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Tumaini Senior Secondary School",
@@ -5442,7 +5442,7 @@ window.MISSION_DATA = {
     {
       "id": 331,
       "sourceRow": 336,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Undue Medical Debt",
@@ -5458,7 +5458,7 @@ window.MISSION_DATA = {
     {
       "id": 332,
       "sourceRow": 337,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Upendo Artist Association Inc",
@@ -5506,7 +5506,7 @@ window.MISSION_DATA = {
     {
       "id": 335,
       "sourceRow": 340,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "World Mission Prayer League",
@@ -5522,7 +5522,7 @@ window.MISSION_DATA = {
     {
       "id": 336,
       "sourceRow": 341,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "World Mission Prayer League",
@@ -5554,7 +5554,7 @@ window.MISSION_DATA = {
     {
       "id": 338,
       "sourceRow": 343,
-      "area": "G",
+      "area": "N",
       "areaOriginal": "G",
       "areaInferred": false,
       "organization": "Wycliffe Bible Translators",

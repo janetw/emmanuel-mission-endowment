@@ -7,7 +7,7 @@ import re
 from openpyxl import load_workbook
 
 ROOT = Path(__file__).resolve().parent.parent
-SOURCE = ROOT / "ME Distributions Graphs 2005 - 2026_updated.xlsx"
+SOURCE = ROOT / "ME Distributions Graphs 2005 - 2026_KD.xlsx"
 DATA = ROOT / "data"
 
 
@@ -32,7 +32,7 @@ for row_number, row in enumerate(summary.iter_rows(min_row=6, values_only=True),
     records.append({
         "id": row_number - 5,
         "sourceRow": row_number,
-        "area": area if area in {"L", "R", "G"} else "U",
+        "area": "N" if area == "G" else area if area in {"L", "R", "N"} else "U",
         "areaOriginal": area,
         "areaInferred": False,
         "organization": clean(row[1]),
@@ -93,7 +93,7 @@ summary_total = next(
 assert len(records) == 341
 assert itemized_total == summary_total
 assert annual_total == itemized_total
-assert all(record["area"] in {"L", "R", "G"} for record in records)
+assert all(record["area"] in {"L", "R", "N"} for record in records)
 assert all(record["organization"] for record in records)
 assert all(record["amount"] > 0 for record in records)
 assert all((record["latitude"] is None) == (record["longitude"] is None) for record in records)
@@ -112,7 +112,7 @@ payload = {
         "inferredAreaCount": sum(record["areaInferred"] for record in records),
         "unmappedCount": sum(record["latitude"] is None for record in records),
         "discrepancies": discrepancies,
-        "areaDefinitions": {"L": "Local", "R": "Regional", "G": "Global"},
+        "areaDefinitions": {"L": "Local", "R": "Regional", "N": "National/International"},
         "method": "All dashboard amounts are calculated from itemized records. Whitespace is trimmed. Missing areas are inferred only when all classified records for the same trimmed organization name share one area. No uncertain organization aliases are merged.",
     },
     "annualSummary": annual,

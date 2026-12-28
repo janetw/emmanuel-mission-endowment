@@ -9,8 +9,8 @@
 
   const records = payload.disbursements;
   const meta = payload.metadata;
-  const areas = ["L", "R", "G"];
-  const colors = { L: "#28746d", R: "#c78f42", G: "#6383a5" };
+  const areas = ["L", "R", "N"];
+  const colors = { L: "#28746d", R: "#c78f42", N: "#6383a5" };
   const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
   const exactMoney = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", minimumFractionDigits: 2 });
   const number = new Intl.NumberFormat("en-US");
@@ -70,7 +70,7 @@
     $("hero-record-count").textContent = `${meta.recordCount} disbursements`;
     $("method-inferred").textContent = meta.inferredAreaCount
       ? `${meta.inferredAreaCount} missing regions were inferred only where all classified records for the same trimmed organization name agreed.`
-      : "All records have Local, Regional, or Global classifications supplied by the source workbook.";
+      : "All records have Local, Regional, or National/International classifications supplied by the source workbook.";
     renderHeroSpark();
     bindEvents();
     initializeMap();
@@ -334,7 +334,7 @@
       return { area, items, value: sum(items, state.metric) };
     });
     const maximum = Math.max(1, ...groups.map(group => group.value));
-    $("region-chart").innerHTML = groups.map(group => `<div class="region-row"><button class="region-row-label" data-only-region="${group.area}" title="Show only ${regionName(group.area)}" style="border:0;background:none;padding:0;text-align:left;cursor:pointer"><i style="background:${colors[group.area]}"></i>${regionName(group.area)}</button><div class="region-bar-track"><div class="region-bar-fill" style="width:${group.value / maximum * 100}%;background:${colors[group.area]}"></div></div><div class="region-values"><strong>${formatValue(group.value)}</strong><span>${(group.value / total * 100).toFixed(1)}%</span></div></div>`).join("");
+    $("region-chart").innerHTML = groups.map(group => `<div class="region-row"><button class="region-row-label" data-only-region="${group.area}" title="Show only ${regionName(group.area)}" style="border:0;background:none;padding:0;text-align:left;cursor:pointer"><i style="background:${colors[group.area]}"></i>${regionName(group.area).replace("/", "/<br>")}</button><div class="region-bar-track"><div class="region-bar-fill" style="width:${group.value / maximum * 100}%;background:${colors[group.area]}"></div></div><div class="region-values"><strong>${formatValue(group.value)}</strong><span>${(group.value / total * 100).toFixed(1)}%</span></div></div>`).join("");
   }
 
   function organizationGroups() {

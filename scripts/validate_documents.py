@@ -43,8 +43,8 @@ assert len(word.paragraphs) > 50
 
 handoff = {}
 handoff_requirements = {
-    "Mission_Endowment_Restart_Guide.docx": ["1. Project links and current state", "4. Next steps: link from the main church website", "https://janetw.github.io/emmanuel-mission-endowment/", "5. Useful local commands", "7. GitHub access workflow", "8. Issues awaiting resolution", "10. Document map", "341 itemized disbursements, 2005–2026, totaling $508,446", "ME Distributions Graphs 2005 - 2026_updated.xlsx", "There was no unpublished local work"],
-    "Mission_Endowment_Data_Review_Log.docx": ["2.1. Annual-summary reconciliation", "Appendix A. Records still Unassigned", "Appendix B. Inferred regions requiring review", "Appendix C. Records without coordinates", "341 / $508,446", "No records remain Unassigned", "One itemized row has no coordinate pair"],
+    "Mission_Endowment_Restart_Guide.docx": ["1. Project links and current state", "4. Next steps: link from the main church website", "https://janetw.github.io/emmanuel-mission-endowment/", "5. Useful local commands", "7. GitHub access workflow", "8. Issues awaiting resolution", "10. Document map", "341 itemized disbursements, 2005–2026, totaling $508,446", "ME Distributions Graphs 2005 - 2026_KD.xlsx", "There was no unpublished local work"],
+    "Mission_Endowment_Data_Review_Log.docx": ["2.1. Annual-summary reconciliation", "ME Distributions Graphs 2005 - 2026_KD.xlsx", "143 Local, 89 Regional, and 109 National/International", "Appendix A. Records still Unassigned", "Appendix B. Inferred regions requiring review", "Appendix C. Records without coordinates", "341 / $508,446", "No records remain Unassigned", "One itemized row has no coordinate pair"],
     "Mission_Endowment_Collaborator_Feedback_Log.docx": ["2. Suggested review sequence", "3. Discussion prompts", "4. Feedback register", "5. Design decisions"]
 }
 for filename, phrases in handoff_requirements.items():

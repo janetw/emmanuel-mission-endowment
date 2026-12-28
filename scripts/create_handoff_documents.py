@@ -174,7 +174,7 @@ def build_restart_guide():
         ["Hosting", "GitHub Pages, main branch, repository root"],
         ["Local project folder", str(ROOT)],
         ["GitHub access", "Reauthorize only for remote changes, then revoke local access after the final push. The OAuth application may remain listed until manually revoked."],
-        ["Source workbook", "ME Distributions Graphs 2005 - 2026_updated.xlsx; the original workbook remains preserved"],
+        ["Source workbook", "ME Distributions Graphs 2005 - 2026_KD.xlsx; the original and previous workbooks remain preserved"],
         ["Data coverage", "341 itemized disbursements, 2005–2026, totaling $508,446"]
     ])
     heading(document, "2. Unpublished local work")
@@ -286,13 +286,17 @@ def build_data_review_log():
     table(document, ["Year", "Itemized", "Annual summary", "Difference", "Decision / date"], [["2005–2026", "$508,446.00", "$508,446.00", "$0.00", f"Resolved {DATE}"]])
     issue(document, "2.2", "First-disbursement narrative", "The church website says the first disbursement was in 2007. The workbook contains distributions beginning in 2005.", "The methodology section flags the conflict; coverage is shown as 2005–2026.", "Confirm the historical account and update the website or source interpretation.")
     issue(document, "2.3", "Summary-tab heading", "The updated Summary cell A1 says “Mission Endowment fund dispersal - 2005 through 2026,” matching the itemized records.", "Dashboard coverage is derived from record years and agrees with the heading.", "No further action unless the coverage period changes.", "Updated source workbook", "Resolved")
-    issue(document, "2.4", "Regional classifications", "All 341 records have Local, Regional, or Global classifications in the updated workbook. No records require inference or remain Unassigned.", "Source classifications are displayed directly; the dashboard retains inference logic for possible future missing values.", "Review classifications after future workbook updates. Appendices A and B are intentionally empty for this release.", "Updated source workbook", "Resolved")
+    issue(document, "2.4", "Regional classifications", "All 341 records have Local, Regional, or National/International classifications in the KD workbook. Eight source classifications changed: rows 83–85 from Local to National/International and rows 174, 175, 177, 268, and 290 from Regional to Local. Region totals are now 143 Local, 89 Regional, and 109 National/International. No records require inference or remain Unassigned.", "Source classifications are displayed directly; the dashboard retains inference logic for possible future missing values.", "Review classifications after future workbook updates. Appendices A and B are intentionally empty for this release.", "KD source workbook", "Resolved")
     issue(document, "2.5", "Organization names and aliases", "There are 97 distinct normalized organization names in itemized rows and 96 entries in the Orgs reference tab. The Orgs tab contains whitespace inconsistencies and selection guidance.", "The dashboard reports distinct trimmed names and does not merge uncertain aliases.", "Establish a reviewed canonical organization list. Explicitly approve or reject each proposed merge; do not infer identity from similar spelling alone.")
     issue(document, "2.6", "Missing and unverified coordinates", "One itemized row has no coordinate pair. All other coordinates are used as supplied and have not been independently verified.", "The unmapped row is counted and disclosed; the map is labeled recipient location, not service reach.", "Verify recorded locations and decide whether to supply the missing coordinates. See Appendix C.")
     issue(document, "2.7", "Completeness of 2026 and future updates", "The supplied workbook includes 2026 records. Whether that year is final has not been confirmed.", "All supplied records through 2026 are included.", "Confirm finality, identify the data owner, and define the annual update/review process.")
     heading(document, "3. Decision register")
-    decisions = [["D-01", "Use ME Distributions Graphs 2005 - 2026_updated.xlsx as the dashboard source.", "Project owner supplied file", DATE, "Commit ba3aeda; workbook reconciliation and browser tests passed."]]
-    decisions.extend([[f"D-{index:02d}", "", "", "", ""] for index in range(2, 9)])
+    decisions = [
+        ["D-01", "Use ME Distributions Graphs 2005 - 2026_updated.xlsx as the dashboard source.", "Project owner supplied file", DATE, "Commit ba3aeda; workbook reconciliation and browser tests passed."],
+        ["D-02", "Use ME Distributions Graphs 2005 - 2026_KD.xlsx as the dashboard source and apply its eight revised regional classifications.", "Project owner supplied KD workbook", DATE, "Workbook reconciliation, document checks, and browser tests passed."],
+        ["D-03", "Display source G classifications as N — National/International while retaining the original source codes for traceability.", "Project owner", DATE, "Regenerated data, document checks, and browser tests passed."]
+    ]
+    decisions.extend([[f"D-{index:02d}", "", "", "", ""] for index in range(4, 9)])
     table(document, ["Decision ID", "Decision", "Approved by", "Date", "Implementation / verification"], decisions, font_size=8)
     document.add_page_break()
     heading(document, "Appendix A. Records still Unassigned")
@@ -336,7 +340,7 @@ def build_feedback_log():
     heading(document, "3. Discussion prompts")
     bullets(document, [
         "Story: Does the page emphasize the most meaningful aspects of the ministry?",
-        "Clarity: Are the Local, Regional, and Global classifications understandable? Is the recipient-location explanation clear?",
+        "Clarity: Are the Local, Regional, and National/International classifications understandable? Is the recipient-location explanation clear?",
         "Visualizations: Are annual, cumulative, regional, organization, and map views useful without duplication?",
         "Terminology: Should “disbursements,” “distributions,” “recipient locations,” or other labels change?",
         "Detail: Is any essential information missing or any view unnecessary?",

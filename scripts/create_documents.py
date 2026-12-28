@@ -28,7 +28,7 @@ sections = [
         ("bullets", [
             "Use the itemized spreadsheet records as the basis for every dashboard calculation.",
             "Preserve the source workbook unchanged and provide a repeatable Excel-to-web data workflow.",
-            "Infer a missing Local, Regional, or Global classification only when all classified records for the same trimmed organization name agree; visibly flag inferred values.",
+            "Infer a missing Local, Regional, or National/International classification only when all classified records for the same trimmed organization name agree; visibly flag inferred values.",
             "Retain ambiguous or unsupported regional classifications as Unassigned.",
             "Normalize whitespace only. Do not merge uncertain organization aliases.",
             "Support desktop and mobile use, keyboard navigation, accessible tables, and filtered CSV export."
@@ -46,7 +46,7 @@ sections = [
         ]),
         ("bullets", [
             "Itemized records and the annual summary both total $508,446, and their totals match in every year.",
-            "All 341 records have Local, Regional, or Global classifications in the source workbook. No regions were inferred and none remain Unassigned.",
+            "All 341 records have Local, Regional, or National/International classifications in the source workbook. No regions were inferred and none remain Unassigned.",
             "One record has no coordinate pair and cannot be mapped.",
             "The spreadsheet contains records beginning in 2005, while the church website says the first disbursement was in 2007. This narrative discrepancy remains unresolved.",
             "Coordinates and organization aliases have not been independently verified."
@@ -66,7 +66,7 @@ sections = [
     ]),
     ("5. Visualization and interaction plan", [
         ("table", ["View", "Design and purpose"], [
-            ["Annual distributions", "Vertical bars, stacked by Local, Regional, Global, and Unassigned. Selecting a bar focuses the dashboard on that year."],
+            ["Annual distributions", "Vertical bars, stacked by Local, Regional, and National/International. Selecting a bar focuses the dashboard on that year."],
             ["Cumulative view", "Optional cumulative line within the selected years and filters; communicates long-term growth without autoplay."],
             ["Dollars or counts", "Toggle between dollars and number of disbursements for annual, regional, organization, and map comparisons."],
             ["Regional comparison", "Horizontal bars with values and percentages. Selecting a region isolates it throughout the dashboard."],
