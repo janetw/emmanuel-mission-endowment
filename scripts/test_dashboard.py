@@ -22,6 +22,8 @@ with sync_playwright() as playwright:
     assert page.locator("#region-buttons button").count() == 3
     assert page.locator("#region-chart .region-row").count() == 3
     assert page.locator("#time-legend span").count() == 3
+    assert page.locator("[data-metric='amount']").inner_text() == "Funding"
+    assert page.locator("[data-metric='count']").inner_text() == "Number of disbursements"
     assert "unassigned" not in page.locator("body").inner_text().lower()
     results["initial_render"] = "passed"
 
@@ -37,7 +39,9 @@ with sync_playwright() as playwright:
 
     page.locator("[data-metric='count']").click()
     assert page.locator("[data-metric='count']").get_attribute("aria-pressed") == "true"
+    assert page.locator("#time-chart-title").inner_text() == "Number of disbursements"
     page.locator("[data-time-view='cumulative']").click()
+    assert page.locator("#time-chart-title").inner_text() == "Number of disbursements"
     assert page.locator("#time-chart .chart-point").count() == 22
     page.locator("[data-metric='amount']").click()
     page.locator("[data-time-view='annual']").click()

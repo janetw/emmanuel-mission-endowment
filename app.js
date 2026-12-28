@@ -302,7 +302,7 @@
         });
         content += `<text class="chart-axis-label" x="${center}" y="${height - 17}" text-anchor="middle">${item.year}</text>`;
       });
-      $("time-chart-title").textContent = state.metric === "amount" ? "Annual distributions" : "Annual disbursement count";
+      $("time-chart-title").textContent = state.metric === "amount" ? "Annual distributions" : "Number of disbursements";
       $("time-chart-subtitle").textContent = "Select a bar to focus on one year";
       $("time-legend").innerHTML = areas.map(area => `<span><i style="background:${colors[area]}"></i>${regionName(area)}</span>`).join("");
       $("time-chart-description").textContent = annual.map(item => `${item.year}: ${formatValue(item.value)}`).join(". ");
@@ -313,7 +313,7 @@
         content += `<circle class="chart-point" data-year="${item.year}" cx="${x(index)}" cy="${y(cumulativeValues[index])}" r="5" tabindex="0" role="button" aria-label="Filter to ${item.year}: cumulative ${formatValue(cumulativeValues[index])}"><title>${item.year} · Cumulative: ${formatValue(cumulativeValues[index])}</title></circle>`;
         if (years.length <= 12 || index % 2 === 0 || index === years.length - 1) content += `<text class="chart-axis-label" x="${x(index)}" y="${height - 17}" text-anchor="middle">${item.year}</text>`;
       });
-      $("time-chart-title").textContent = state.metric === "amount" ? "Cumulative distributions" : "Cumulative disbursement count";
+      $("time-chart-title").textContent = state.metric === "amount" ? "Cumulative distributions" : "Number of disbursements";
       $("time-chart-subtitle").textContent = "Cumulative within the selected years and filters";
       $("time-legend").innerHTML = "";
       $("time-chart-description").textContent = annual.map((item, index) => `${item.year}: cumulative ${formatValue(cumulativeValues[index])}`).join(". ");

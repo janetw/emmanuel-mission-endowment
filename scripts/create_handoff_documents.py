@@ -191,7 +191,17 @@ def build_restart_guide():
         "Rebuild and validate after changes.",
         "Commit and push only when ready. Reauthorize GitHub for that deployment work, then revoke access again."
     ])
-    heading(document, "4. Useful local commands")
+    heading(document, "4. Next steps: link from the main church website")
+    numbered(document, [
+        "Complete collaborator review and confirm that the public disbursement data is approved for publication.",
+        "Open the live dashboard and verify the Read More panel, filters, map, CSV download, nomination link, and mobile layout.",
+        "In Squarespace, open Pages → Service to Neighbor → Edit and edit the first Mission Endowment text block.",
+        "Select HERE in ‘View past Emmanuel Mission Endowment disbursements HERE.’ Replace the existing /s/Mission-Endowment-Disbursements-through-2023.pdf link with https://janetw.github.io/emmanuel-mission-endowment/.",
+        "Enable Open in new tab and save the page. Leave the nomination link and existing PDF file unchanged; no dashboard embedding is required.",
+        "Verify the published page while logged out or in a private browser window. Confirm that HERE opens the dashboard rather than the 2023 PDF, and test desktop, mobile, and keyboard navigation."
+    ])
+    callout(document, "Separate content decision: the main-site paragraph says first disbursement in 2007, through 2025, more than $460,000, and more than 80 organizations. The dashboard contains 2005–2026 records totaling $508,446 across 97 organizations, while its new history identifies the first distribution in 2005. Reconcile the dates and wording before changing the main paragraph; the link replacement can proceed independently.")
+    heading(document, "5. Useful local commands")
     paragraph(document, "Open the project folder:")
     code(document, [f'cd "{ROOT}"', "git status", "open index.html"])
     paragraph(document, "Regenerate dashboard data without changing the workbook:")
@@ -202,11 +212,11 @@ def build_restart_guide():
     code(document, ["PYTHONPATH=vendor/python python3 scripts/validate_documents.py"])
     paragraph(document, "Run the current Chromium interaction and accessibility checks in this prepared local folder:")
     code(document, ["PYTHONPATH=vendor/python PLAYWRIGHT_BROWSERS_PATH=vendor/browsers python3 scripts/test_dashboard.py"])
-    heading(document, "5. Fresh setup on another computer")
+    heading(document, "6. Fresh setup on another computer")
     paragraph(document, "The large local test browser and Python packages are intentionally excluded from Git. After cloning elsewhere, install dependencies and the test browser if needed:")
     code(document, ["python3 -m pip install -r requirements.txt", "python3 -m playwright install chromium"])
     paragraph(document, "The locally prepared folder also contains vendor/python and vendor/browsers. Those directories are machine-local and should not be committed.")
-    heading(document, "6. GitHub access workflow")
+    heading(document, "7. GitHub access workflow")
     bullets(document, [
         "Viewing, sharing, and local editing require no GitHub credentials.",
         "To add access: gh auth login --hostname github.com --git-protocol https --web",
@@ -216,7 +226,7 @@ def build_restart_guide():
         "To remove the OAuth application authorization: GitHub → Settings → Applications → Authorized OAuth Apps → GitHub CLI → Revoke.",
         "Full revocation can affect other GitHub CLI sessions on the same account. Verify status with gh auth status."
     ])
-    heading(document, "7. Issues awaiting resolution")
+    heading(document, "8. Issues awaiting resolution")
     table(document, ["Issue", "Current treatment", "Next decision"], [
         ["Annual-summary difference", "Resolved: itemized and annual totals both equal $508,446 and match in every year.", "Retain reconciliation checks for future workbook updates."],
         ["First-disbursement narrative", "2005/2007 discrepancy disclosed.", "Church confirms the public wording."],
@@ -226,9 +236,9 @@ def build_restart_guide():
         ["Coordinates", "One record is unmapped; supplied coordinates remain unverified.", "Verify locations and supply corrections where appropriate."],
         ["2026 completeness", "All supplied 2026 records included.", "Confirm whether the year is final."],
         ["Collaborator review", "Feedback document prepared.", "Collect, prioritize, and record design decisions."],
-        ["Squarespace integration", "Deferred; standalone preview remains live.", "Decide whether and how to integrate later."]
+        ["Squarespace integration", "Link replacement planned: the standalone dashboard will replace the existing 2023 PDF link; no embedding is required.", "Complete collaborator review, confirm public wording, and publish the Squarespace link after preflight checks."]
     ])
-    heading(document, "8. Validation status and remaining checks")
+    heading(document, "9. Validation status and remaining checks")
     bullets(document, [
         "Passed: workbook reconciliation, 341-record rendering, filters, linked charts, organization histories, pagination, CSV export, map fallback, desktop/mobile layout, and JavaScript error checks.",
         "Passed: automated desktop and mobile WCAG scans with zero reported violations in the tested Chromium states.",
@@ -236,7 +246,7 @@ def build_restart_guide():
         "Still recommended: manual screen-reader testing, Safari and Firefox testing, and human visual review of dashboard and documents.",
         "Before high-traffic production use: review OpenStreetMap tile-service suitability and confirm public-data approval."
     ])
-    heading(document, "9. Document map")
+    heading(document, "10. Document map")
     table(document, ["Document or file", "Use"], [
         ["Mission_Endowment_Interactive_Dashboard_Plan.docx", "Full project plan, visualization rationale, implementation, and GitHub access lifecycle."],
         ["Mission_Endowment_Restart_Guide.docx", "Current state and fastest restart path."],
