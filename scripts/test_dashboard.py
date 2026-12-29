@@ -93,9 +93,16 @@ with sync_playwright() as playwright:
     page.locator("#organization-table-body .org-button").first.click()
     assert page.locator("#organization-dialog").evaluate("dialog => dialog.open")
     assert page.locator("#dialog-table-body tr").count() > 0
+    assert "disbursements" in page.locator("#dialog-summary span").first.inner_text()
     page.locator("#dialog-close").click()
     page.locator("#toggle-organizations").click()
     assert page.locator("#organization-table-body tr").count() == 97
+    single_organization = page.evaluate("Object.entries(MISSION_DATA.disbursements.reduce((counts, record) => { counts[record.organization] = (counts[record.organization] || 0) + 1; return counts; }, {})).find(([, count]) => count === 1)[0]")
+    page.locator("#search-filter").fill(single_organization)
+    page.locator("#organization-table-body .org-button").first.click()
+    assert page.locator("#dialog-summary span").first.inner_text() == "1 disbursement"
+    page.locator("#dialog-close").click()
+    page.locator("#reset-filters").click()
     results["organization_details_and_table"] = "passed"
 
     page.locator("#records-next").click()

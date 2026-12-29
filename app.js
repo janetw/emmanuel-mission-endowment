@@ -38,6 +38,7 @@
   const $ = id => document.getElementById(id);
   const escapeHtml = value => String(value ?? "").replace(/[&<>'"]/g, character => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" })[character]);
   const sum = (items, key = "amount") => items.reduce((total, item) => total + (key === "count" ? 1 : item[key]), 0);
+  const disbursementCount = count => `${number.format(count)} disbursement${count === 1 ? "" : "s"}`;
   const formatValue = value => state.metric === "amount" ? money.format(value) : number.format(value);
   const regionName = code => meta.areaDefinitions[code] || "Not recorded";
   const locationName = record => [record.city, record.state, record.country].filter(Boolean).join(", ") || "Not recorded";
@@ -67,7 +68,7 @@
     $("region-buttons").innerHTML = areas.map(area => `<button type="button" data-region="${area}" aria-pressed="true" title="Toggle ${regionName(area)}">${regionName(area)}</button>`).join("");
     $("hero-total").textContent = money.format(meta.itemizedTotal);
     $("hero-years").textContent = `${meta.yearMin}–${meta.yearMax}`;
-    $("hero-record-count").textContent = `${meta.recordCount} disbursements`;
+    $("hero-record-count").textContent = disbursementCount(meta.recordCount);
     $("method-inferred").textContent = meta.inferredAreaCount
       ? `${meta.inferredAreaCount} missing regions were inferred only where all classified records for the same trimmed organization name agreed.`
       : "All records have Local, Regional, or National/International classifications supplied by the source workbook.";
@@ -399,7 +400,7 @@
     const items = filtered.filter(record => record.organization === organization).sort((a, b) => b.year - a.year);
     if (!items.length) return;
     $("dialog-title").textContent = organization;
-    $("dialog-summary").innerHTML = `<span><strong>${items.length}</strong> disbursements</span><span><strong>${money.format(sum(items))}</strong> total</span><span><strong>${Math.min(...items.map(record => record.year))}–${Math.max(...items.map(record => record.year))}</strong> years</span>`;
+    $("dialog-summary").innerHTML = `<span><strong>${items.length}</strong> ${items.length === 1 ? "disbursement" : "disbursements"}</span><span><strong>${money.format(sum(items))}</strong> total</span><span><strong>${Math.min(...items.map(record => record.year))}–${Math.max(...items.map(record => record.year))}</strong> years</span>`;
     $("dialog-table-body").innerHTML = items.map(record => `<tr><td>${record.year}</td><td>${escapeHtml(record.action || "Not recorded")}</td><td>${escapeHtml(locationName(record))}</td><td class="amount">${money.format(record.amount)}</td></tr>`).join("");
     $("organization-dialog").showModal();
   }
@@ -458,7 +459,7 @@
         opacity: .95
       });
       const lines = organizations.map(name => `<strong>${escapeHtml(name)}</strong>`).join("");
-      circle.bindPopup(`<div class="map-tooltip">${lines}<span>${escapeHtml(locationName(group.items[0]))}</span><br>${group.items.length} disbursements · ${money.format(sum(group.items))}</div>`);
+      circle.bindPopup(`<div class="map-tooltip">${lines}<span>${escapeHtml(locationName(group.items[0]))}</span><br>${disbursementCount(group.items.length)} · ${money.format(sum(group.items))}</div>`);
       circle.addTo(mapLayer);
     });
     if (groups.length) {
