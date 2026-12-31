@@ -33,7 +33,7 @@ svg { display: block; }
 
 .site-header { min-height: 82px; padding: 16px max(24px, calc((100vw - 1240px) / 2)); display: flex; align-items: center; justify-content: space-between; gap: 24px; background: rgba(246, 243, 236, .96); border-bottom: 1px solid rgba(23, 59, 58, .1); position: sticky; top: 0; z-index: 1000; backdrop-filter: blur(12px); }
 .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
-.brand-mark { width: 42px; height: 42px; fill: none; stroke: var(--gold); stroke-width: 1.5; flex: none; }
+.brand-mark { width: 42px; height: 42px; fill: none; stroke: var(--gold); stroke-width: 1.5; flex: none; object-fit: contain; }
 .brand-mark path { stroke-width: 2.2; }
 .brand span { display: flex; flex-direction: column; line-height: 1.25; }
 .brand strong { font-family: Georgia, "Times New Roman", serif; font-size: 17px; font-weight: 600; }
@@ -47,6 +47,7 @@ svg { display: block; }
 .hero::before { content: ""; position: absolute; width: 300px; height: 300px; border: 1px solid rgba(199, 143, 66, .18); border-radius: 50%; right: 0; top: -70px; box-shadow: 0 0 0 50px rgba(199, 143, 66, .035), 0 0 0 100px rgba(199, 143, 66, .025); pointer-events: none; }
 .eyebrow { margin: 0 0 12px; color: var(--teal); text-transform: uppercase; letter-spacing: .16em; font-size: 11px; font-weight: 800; }
 .eyebrow span { color: #896022; }
+.hero-eyebrow { margin-bottom: 18px; font-size: clamp(20px, 2.2vw, 28px); letter-spacing: .1em; }
 h1, h2, h3, p { margin-top: 0; }
 h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; letter-spacing: -.025em; }
 h1 { font-size: clamp(46px, 5.5vw, 72px); line-height: 1.05; margin-bottom: 25px; }
